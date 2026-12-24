@@ -1,0 +1,38 @@
+name: Build Android app
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Make the Android project
+        run: |
+          mkdir -p www assets
+          cp index.html www/
+          cp icon.png assets/logo.png
+          npm init -y
+          npm i @capacitor/core@8 @capacitor/android@8 @capacitor/cli@8 @capacitor/assets@3
+          npx cap init "Astrology with Abindra" com.astrologywithabindra.app --web-dir www
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor "#22060f" --iconBackgroundColorDark "#22060f" --splashBackgroundColor "#22060f" --splashBackgroundColorDark "#22060f"
+      - name: Build the app
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../astrology-with-abindra.apk
+      - name: Put it in Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "test-${{ github.run_number }}" astrology-with-abindra.apk --title "Test app ${{ github.run_number }}" --notes "Test version"

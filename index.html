@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Astrology with Abindra app</title>
+<meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a basic South Indian birth chart, book a consultation and claim offers. An owner view drafts SMS campaigns and compares where customers came from. Deep wine and antique gold look with a temple tower and zodiac wheel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#22060f;--card:#360e1c;--ink:#fbeed3;--red:#6d1230;--gold:#e2b755;--line:#80552f;--link:#f2d083;--g:linear-gradient(135deg,#f9e6ad,#dcab4b 55%,#b98228)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;line-height:1.15;margin:0;font-weight:400}h1{font-size:clamp(26px,8vw,46px);line-height:1.08;color:#f9e0a0}h2{font-size:28px;margin:34px 0 14px;color:var(--link)}h3{font-size:21px}p{margin:6px 0}
+main{max-width:720px;margin:auto;padding:0 16px}section[hidden]{display:none}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}button{cursor:pointer;min-height:44px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+label{display:block;font-weight:600;margin:12px 0}label input,label select,label textarea{font-weight:400;margin-top:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{width:100%;border:0;border-radius:10px;background:var(--g);color:#2b0711;box-shadow:inset 0 1px #fff6d4,0 5px 14px #0006;font-weight:600;padding:11px 18px}
+.card button:not(.go){background:none;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+.card{background:linear-gradient(160deg,#45142a,#2e0a18);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.small{font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.chk{display:flex;gap:10px;font-weight:400}.chk input{width:22px;min-height:22px;height:22px;flex:none;margin:0;accent-color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{max-width:720px;margin:auto;color:#fbeed3;position:relative;overflow:hidden}
+.top svg{display:block;width:100%;aspect-ratio:400/260}
+.top div{position:absolute;left:max(16px,calc(50% - 344px));top:46px;width:min(56%,300px)}
+.top p{font-size:17px}
+</style>
+<header class="top" id="hero">
+<svg viewBox="0 0 400 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#22060f"/><stop offset="1" stop-color="#8e1d3a"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h400v260H0z"/>
+<path fill="#5d1029" d="M0 214q60-34 130-12t130-10 140 4v64H0z"/>
+<g id="wheel"></g><circle cx="207" cy="190" r="16" fill="#2b0713"/><path id="moon" fill="#ffe9a8"/>
+<g id="tower"></g>
+<path fill="#22060f" d="M0 240h400v20H0z"/>
+<g id="toran"></g>
+</svg>
+<div><h1>Astrology<br>with Abindra</h1><p id="greet">Your astrologer in Bengaluru</p></div>
+</header>
+
+<main>
+<style>
+.pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;background:linear-gradient(160deg,#54172f,#320b1b);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-7px;border-radius:18px;margin:4px 0 0;padding:22px 20px}
+.pan b{color:var(--link);display:block;font:400 20px/1.15 "Rozha One",Georgia,serif}.pan h2,.pan p{grid-column:1/-1;margin:0}
+.ras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ras button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 2px;font-size:14px;line-height:1.25}
+.ras b{display:block;font-size:25px;line-height:1.2;color:var(--link)}
+.ras [aria-pressed=true]{background:var(--g);color:#2b0711;border-color:#f9e6ad;font-weight:600}.ras [aria-pressed=true] b{color:#6d1230}
+.svc svg{flex:none;width:46px;height:46px;padding:10px;border-radius:50%;border:1px solid var(--gold);background:var(--red);fill:none;stroke:#f2d083;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.svc>span{flex:1}
+.svc{display:flex;width:100%;align-items:center;gap:14px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0}
+.svc span span{display:block;font-size:14px}.svc strong{font-size:18px;color:var(--link);white-space:nowrap}
+</style>
+<section id="v-home">
+<div class="pan"><h2>Today's panchanga</h2><p id="pdate"></p><div>Tithi<b id="tithi"></b></div><div>Nakshatra<b id="nak"></b></div><div>Moon in<b id="mrashi"></b></div><div>Rahu kala<b id="rahu"></b></div><p class="small">Calculated for right now. Rahu kala assumes a 6 am sunrise.</p></div>
+<h2>Choose your rashi</h2><div class="ras" id="ras"></div>
+<div class="card" aria-live="polite"><h3 id="rname"></h3><p id="rtext"></p><p class="small">Sample reading. Your astrologer writes the real one each day.</p></div>
+<h2>Services</h2><div id="svcs"></div><p class="small">Sample services and prices.</p>
+</section>
+
+<style>
+.kun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--line);max-width:430px;margin:14px auto;background:var(--card)}
+.kun div{aspect-ratio:1;border:1px solid var(--line);padding:5px;font-size:13px;line-height:1.2}.kun b{display:block;color:var(--link);font-size:15px;margin-top:3px}
+.kun .mid{grid-area:2/2/4/4;aspect-ratio:auto;display:grid;place-content:center;text-align:center;background:var(--red);color:#fff;font-size:16px}
+</style>
+<section id="v-kundli" hidden>
+<h2>Make your kundli</h2>
+<div class="two"><label>Birth date<input type="date" id="bdate" value="1995-08-15"></label><label>Birth time<input type="time" id="btime" value="06:30"></label></div>
+<label>Birth city<select id="bcity"></select></label>
+<button class="go" id="mk">Show my chart</button>
+<div class="kun" id="kun"></div>
+<div class="card" aria-live="polite"><h3 id="ksum"></h3><p id="kmore"></p><button class="go" id="kbook">Ask an astrologer about this</button></div>
+<p class="small">Shows lagna, Sun and Moon, using Indian time and the Lahiri ayanamsa. Results very near a sign border need checking. The remaining planets come in the full app.</p>
+</section>
+
+<style>
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slots button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px}.slots [aria-pressed=true]{background:var(--g);color:#3a0911;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.tot b{font:400 30px "Rozha One",Georgia,serif}
+</style>
+<section id="v-book" hidden>
+<h2>Book a consultation</h2>
+<label>Service<select id="svc"></select></label>
+<div class="two"><label>Date<input type="date" id="day"></label><label>How<select id="how"><option>Phone call<option>Video call<option>Visit in person</select></label></div>
+<div class="slots" id="slots" role="group" aria-label="Time"></div>
+<div class="two"><label>Name<input id="cname" autocomplete="name"></label><label>Mobile<input id="mob" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digits"></label></div>
+<label class="chk"><input type="checkbox" id="okk">Send me offers by SMS. I can stop them at any time.</label>
+<div class="tot"><span id="disc"></span><b id="tot"></b></div>
+<button class="go" id="bk">Book this time</button><p id="bmsg" role="status"></p>
+<h2>My bookings</h2><div id="mine"></div>
+</section>
+
+<style>
+.off{display:grid;grid-template-columns:104px 1fr;background:var(--red);color:#fff;border-radius:12px;margin:12px 0;overflow:hidden}
+.off>b{background:var(--g);color:#3a0911;display:grid;place-content:center;text-align:center;font:400 29px/1 "Rozha One",Georgia,serif;border-right:3px dashed var(--red)}
+.off div{padding:14px}.off button{border:0;border-radius:8px;background:#fff;color:#9d1230;font-weight:600;padding:8px 16px;margin-top:6px}
+</style>
+<section id="v-offers" hidden>
+<h2>Offers for you</h2><div id="offs"></div><p class="small">Sample offers.</p>
+<div class="card"><h3>Have a pamphlet code?</h3><label>Code<input id="code" placeholder="Try JAYANAGAR" autocapitalize="characters"></label><button class="go" id="use">Use code</button><p id="cmsg" role="status"></p></div>
+</section>
+
+<style>
+.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--g);color:#3a0911;border-radius:18px;padding:18px 16px}.fig b{display:block;font:400 32px/1 "Rozha One",Georgia,serif}
+.row{margin:12px 0}.row p{display:flex;justify-content:space-between;margin:0}.bar{height:14px;background:var(--card);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.sms{background:var(--card);border-radius:14px 14px 14px 2px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<section id="v-owner" hidden>
+<h2>Owner desk</h2>
+<div class="fig"><div><b>420</b>customers</div><div><b>268</b>agreed to SMS</div><div><b id="bn">0</b>bookings on this phone</div></div>
+<p class="small">Sample customer figures.</p>
+<h2>SMS campaign</h2>
+<label>Send to<select id="seg"><option value="268">Everyone who agreed<option value="23">Birthday this month<option value="91">No visit in 6 months</select></label>
+<label>Message<textarea id="msg" rows="4">Namaste {name}, get 20% off your kundli reading at Astrology with Abindra this week. Use code NAMASTE20 in the app.</textarea></label>
+<p id="cnt" class="small"></p><p><b>Customer sees</b></p><div class="sms" id="prev"></div><p></p>
+<button class="go" id="snd">Check campaign</button><p id="smsg" role="status"></p>
+<h2>Where customers came from</h2><div id="src"></div>
+<p class="small">Sample figures. Print a different code on each pamphlet batch and at each public place, and this shows which one works.</p>
+<h2>Bookings</h2><div id="obs"></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;z-index:2;inset:auto 0 0;background:#180309;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{flex:1;max-width:130px;text-align:center;color:#cfae95;text-decoration:none;font-size:14px;padding:9px 0 10px}
+nav svg{display:block;margin:0 auto 2px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav [aria-current]{color:#f9dc93;font-weight:600;box-shadow:inset 0 3px var(--gold)}
+</style>
+<nav id="nav" aria-label="Main"></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const R=['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrischika','Dhanu','Makara','Kumbha','Meena'],
+E=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],
+N='Ashwini,Bharani,Krittika,Rohini,Mrigashira,Ardra,Punarvasu,Pushya,Ashlesha,Magha,Purva Phalguni,Uttara Phalguni,Hasta,Chitra,Swati,Vishakha,Anuradha,Jyeshtha,Mula,Purva Ashadha,Uttara Ashadha,Shravana,Dhanishta,Shatabhisha,Purva Bhadrapada,Uttara Bhadrapada,Revati'.split(','),
+T='Pratipada,Dwitiya,Tritiya,Chaturthi,Panchami,Shashthi,Saptami,Ashtami,Navami,Dashami,Ekadashi,Dwadashi,Trayodashi,Chaturdashi'.split(','),
+RD=['Start the task you have been putting off. Speak gently at home this evening.','A steady day. Review your spending before agreeing to anything new.','Good for calls and meetings. Write down what you promise.','Family comes first today. Rest early if you feel tired.','Others look to you to lead. Share the credit when work goes well.','Small details matter. Check papers twice before you sign.','Choose balance over hurry. An old friend may be glad to hear from you.','Keep your plans private until they are ready. Patience helps.','A good day to learn something or plan a journey.','Hard work gets noticed slowly. Stay with your routine.','A fresh idea is worth noting. Ask an elder for their view.','Take quiet time for prayer or music before big decisions.'],
+S=[['Kundli reading','30 minutes, all life areas',799],['Marriage matching','Both charts compared',1199],['Muhurta','Good times for weddings, homes and shops',599],['Career and business','Focused 20 minute call',499],['Vastu advice','Home, shop or office plan',1499],['Naming ceremony','Letters and names by nakshatra',699],['Puja booking','Priest and items list arranged',2499]],
+O=[['NAMASTE20',20,'Welcome offer','20% off your first consultation'],['FAMILY15',15,'Family offer','15% off when you book for the family'],['JAYANAGAR',25,'Pamphlet offer','25% off for pamphlet holders']],
+C={Bengaluru:[12.97,77.59],Mysuru:[12.3,76.64],Mangaluru:[12.91,74.86],Hubballi:[15.36,75.12],Chennai:[13.08,80.27],Hyderabad:[17.39,78.49],Mumbai:[19.08,72.88],Delhi:[28.61,77.21],Kolkata:[22.57,88.36]};
+const rad=Math.PI/180,sn=x=>Math.sin(x*rad),cs=x=>Math.cos(x*rad),m3=x=>((x%360)+360)%360;
+function sky(ms,lat,lon){const d=ms/864e5+2440587.5-2451545,g=357.529+.98560028*d,M=134.963+13.064993*d,D=297.85+12.190749*d,F=93.272+13.22935*d,
+sun=280.459+.98564736*d+1.915*sn(g)+.02*sn(2*g),
+moon=218.316+13.176396*d+6.289*sn(M)-1.274*sn(M-2*D)+.658*sn(2*D)-.186*sn(g)-.059*sn(2*M-2*D)-.057*sn(M-2*D+g)+.053*sn(M+2*D)+.046*sn(2*D-g)+.041*sn(M-g)-.035*sn(D)-.031*sn(M+g)-.114*sn(2*F),
+ay=23.853+d*.00003825,q=280.46062+360.98564737*d+lon,e=23.4393,
+asc=Math.atan2(cs(q),-(sn(q)*cs(e)+Math.tan(lat*rad)*sn(e)))/rad;
+return{sun:m3(sun-ay),moon:m3(moon-ay),asc:m3(asc-ay),el:m3(moon-sun)}}
+const nk=x=>N[Math.floor(x/(360/27))],sg=x=>Math.floor(x/30);
+function tithi(el){const t=Math.floor(el/12);return t===14?'Purnima':t===29?'Amavasya':(t<15?'Shukla ':'Krishna ')+T[t%15]}
+window.sky=sky;window.tithi=tithi;
+// hero art
+{let w='';const a=(d,q)=>[326+d*cs(q),122+d*sn(q)];for(const d of[108,84,54])w+=`<circle cx="326" cy="122" r="${d}" fill="none" stroke="#e2b755" stroke-width="${d>100?1.6:.8}"/>`;
+for(let i=0;i<12;i++){const p=a(54,i*30),q=a(108,i*30),t=a(96,i*30+15);w+=`<path stroke="#e2b755" stroke-width=".8" d="M${p}L${q}"/><text x="${t[0]}" y="${t[1]+5}" text-anchor="middle" font-size="14" fill="#f2d083">${String.fromCharCode(9800+i)}&#xFE0E;</text>`}
+for(let i=0;i<34;i++)w+=`<circle cx="${i*83%215+4}" cy="${i*47%165+34}" r="${.5+i%3*.35}" fill="#f9e6ad" opacity=".7"/>`;$('wheel').innerHTML=w}
+{let t='',y=240,w=128;const cx=326,col=['#e6bb58','#c98f35'];
+for(let i=0;i<7;i++){const h=25-i*1.6,n=w-15;t+=`<path fill="${col[i%2]}" d="M${cx-w/2} ${y}l7-${h}h${w-14}l7 ${h}z"/><path fill="#8c0f2a" opacity=".28" d="M${cx+w*.16} ${y}v-${h}h${w*.34-7}l7 ${h}z"/><path fill="#ffe08a" d="M${cx-w/2+2} ${y-h}h${w-4}v3.5h-${w-4}z"/>`;
+const k=Math.max(1,7-i);for(let j=0;j<k;j++){const x=cx+(j-(k-1)/2)*(w-22)/k;if(i||Math.abs(x-cx)>12)t+=`<path fill="#7d0c27" d="M${x-3.4} ${y-3}v-${h*.4}q3.4-6 6.8 0v${h*.4}z"/>`}
+y-=h;w=n}
+t+=`<path fill="#f6b91c" d="M${cx-17} ${y}q0-19 17-19t17 19z"/>`;for(const x of[-10,0,10])t+=`<path fill="#ffe08a" d="M${cx+x-3} ${y-15}q3-5 0-6l3-9 3 9q-3 1 0 6z"/>`;
+t+=`<path fill="#59091c" d="M${cx-13} 240v-21q13-15 26 0v21z"/>`;$('tower').innerHTML=t;
+let l='<path d="M0 0h400v7H0z" fill="#f6b91c"/>';for(let x=8;x<400;x+=20)l+=`<path fill="#3f8a3a" d="M${x} 5q-8 12 0 25 8-13 0-25z"/><path stroke="#a8cf6a" d="M${x} 8v17"/><circle cx="${x+10}" cy="9" r="4.5" fill="#ff8b1f"/>`;$('toran').innerHTML=l}
+const now=new Date,nowS=sky(+now,12.97,77.59);
+{const r=16,x=207,y=190,k=Math.cos(nowS.el*rad),wax=nowS.el<180;$('moon').setAttribute('d',`M${x} ${y-r}A${r} ${r} 0 0 ${wax?1:0} ${x} ${y+r}A${Math.abs(k)*r} ${r} 0 0 ${(k>0)===wax?0:1} ${x} ${y-r}z`)}
+$('pdate').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('tithi').textContent=tithi(nowS.el);$('nak').textContent=nk(nowS.moon);$('mrashi').textContent=R[sg(nowS.moon)];
+$('rahu').textContent=['4:30 to 6 pm','7:30 to 9 am','3 to 4:30 pm','12 to 1:30 pm','1:30 to 3 pm','10:30 am to 12','9 to 10:30 am'][now.getDay()];
+// state
+let st={r:0,slot:'',code:'',b:[]};try{Object.assign(st,JSON.parse(localStorage.getItem('nj1')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('nj1',JSON.stringify(st))}catch{}};
+const rup=n=>'₹'+n.toLocaleString('en-IN');
+function rashi(){$('ras').innerHTML=R.map((r,i)=>`<button data-i="${i}" aria-pressed="${i===st.r}"><b>${String.fromCharCode(9800+i)}&#xFE0E;</b>${r}</button>`).join('');$('rname').textContent=R[st.r]+' ('+E[st.r]+')';$('rtext').textContent=RD[st.r]}
+$('ras').onclick=e=>{const b=e.target.closest('button');if(b){st.r=+b.dataset.i;save();rashi();$('ras').children[st.r].focus({preventScroll:true})}};
+const IC=['M3 3h18v18H3zM3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z','M15 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM21 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0z','M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 6v6l4 2','M3 8h18v12H3zM9 8V4h6v4M3 13h18','M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6','M12 3l2.7 6 6.3.6-4.800 4.300 1.500 6.300L12 17l-5.700 3.200 1.500-6.300L3 9.600 9.300 9z','M3 14h18q-2 6-9 6t-9-6zM12 11q-4-3 0-8 4 5 0 8z'];
+$('svcs').innerHTML=S.map((s,i)=>`<button class="svc" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[i]}"/></svg><span><b>${s[0]}</b><span>${s[1]}</span></span><strong>${rup(s[2])}</strong></button>`).join('');
+$('svcs').onclick=e=>{const b=e.target.closest('button');if(b){$('svc').value=b.dataset.i;price();go('book')}};
+$('svc').innerHTML=S.map((s,i)=>`<option value="${i}">${s[0]}`).join('');
+$('bcity').innerHTML=Object.keys(C).map(c=>`<option>${c}`).join('');
+function kundli(){const d=$('bdate').value,t=$('btime').value;if(!d||!t){$('ksum').textContent='Enter your birth date and time';$('kmore').textContent='';return}
+const s=sky(Date.parse(d+'T'+t+':00+05:30'),...C[$('bcity').value]),at=Array.from({length:12},()=>[]);at[sg(s.asc)].push('Lagna');at[sg(s.sun)].push('Sun');at[sg(s.moon)].push('Moon');
+const pos=[[1,2],[1,3],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1],[1,1]];
+$('kun').innerHTML=R.map((r,i)=>`<div style="grid-area:${pos[i].join('/')}">${r}<b>${at[i].join('<br>')}</b></div>`).join('')+'<div class="mid">Rashi chart</div>';
+$('ksum').textContent='Your rashi is '+R[sg(s.moon)];$('kmore').textContent=`Janma nakshatra ${nk(s.moon)}, pada ${Math.floor(s.moon%(360/27)/(10/3))+1}. Lagna ${R[sg(s.asc)]}.`}
+$('mk').onclick=kundli;$('kbook').onclick=()=>{$('svc').value=0;price();go('book')};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('day').min=iso(now);{const t=new Date(now);t.setDate(t.getDate()+1);$('day').value=iso(t);$('day').defaultValue=iso(t)}
+const SL=['9:00 am','10:30 am','12:00 pm','4:00 pm','5:30 pm','7:00 pm'];
+function slots(){$('slots').innerHTML=SL.map(s=>`<button aria-pressed="${s===st.slot}">${s}</button>`).join('')}
+$('slots').onclick=e=>{const b=e.target.closest('button');if(b){st.slot=b.textContent;slots()}};
+const cost=()=>{const p=S[+$('svc').value][2],o=O.find(o=>o[0]===st.code);return Math.round(p*(1-(o?o[1]:0)/100))};
+function price(){const o=O.find(o=>o[0]===st.code);$('tot').textContent=rup(cost());$('disc').textContent=o?`${o[0]}: ${o[1]}% off applied`:'Total'}
+$('svc').onchange=price;
+function lists(){const h=st.b.map((b,i)=>`<div class="card"><h3>${esc(b.s)}</h3><p>${esc(b.d)}, ${esc(b.t)}. ${esc(b.h)}. ${rup(+b.p||0)}</p><p>${esc(b.n)}</p><button data-x="${i}">Cancel booking</button></div>`).join('')||'<p>No bookings yet.</p>';$('mine').innerHTML=h;$('obs').innerHTML=h;$('bn').textContent=st.b.length}
+$('mine').onclick=$('obs').onclick=e=>{const x=e.target.dataset.x;if(x!=null){st.b.splice(+x,1);save();lists()}};
+$('bk').onclick=()=>{const n=$('cname').value.trim(),m=$('mob').value.replace(/\D/g,'').slice(-10),d=$('day').value,say=t=>$('bmsg').textContent=t;
+if(!d||d<iso(new Date))return say('Choose a date from today onwards.');if(!st.slot)return say('Choose a time.');if(!n)return say('Enter your name.');if(!/^[5-9]\d{9}$/.test(m))return say('Enter a 10 digit mobile number.');
+if(st.b.some(b=>b.k===d&&b.t===st.slot))return say('That time is taken. Choose another.');
+st.b.unshift({k:d,d:new Date(d+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),t:st.slot,h:$('how').value,s:S[+$('svc').value][0],p:cost(),n});st.code='';st.slot='';$('cname').value='';$('mob').value='';$('okk').checked=false;save();lists();slots();price();offers();say('Saved in this demo. No real appointment or payment was made.')};
+function offers(){$('offs').innerHTML=O.slice(0,2).map(o=>`<div class="off"><b>${o[1]}%<br>off</b><div><h3>${o[2]}</h3><p>${o[3]}</p><button data-c="${o[0]}">${st.code===o[0]?'Applied':'Use '+o[0]}</button></div></div>`).join('')}
+function use(c){st.code=c;save();offers();price()}
+$('offs').onclick=e=>{const c=e.target.dataset.c;if(c){use(c);go('book')}};
+$('use').onclick=()=>{const c=$('code').value.trim().toUpperCase(),o=O.find(o=>o[0]===c);$('cmsg').textContent=o?`${o[1]}% off will apply to your next booking.`:'That code was not found.';if(o)use(c)};
+function sms(){const v=$('msg').value.replaceAll('{name}','Lakshmi'),u=/[^\x00-\x7F]/.test(v),n=v.length,p=n<=(u?70:160)?1:Math.ceil(n/(u?67:153));$('prev').textContent=v;$('cnt').textContent=`${n} characters, ${p} SMS each, ${(p*+$('seg').value).toLocaleString('en-IN')} SMS in total`;$('smsg').textContent=''}
+$('msg').oninput=$('seg').onchange=sms;
+$('snd').onclick=()=>$('smsg').textContent=$('msg').value.trim()?`Ready for ${$('seg').value} customers who agreed. Nothing was sent: real sending needs an SMS provider and DLT registration.`:'Write a message first.';
+{const s=[['Pamphlets, Jayanagar',148],['Metro station poster',112],['Temple street stall',86],['Friends and family',74]];$('src').innerHTML=s.map(a=>`<div class="row"><p><span>${a[0]}</span><b>${a[1]}</b></p><div class="bar"><i style="width:${a[1]/1.48}%"></i></div></div>`).join('')}
+// navigation
+const V=[['home','Home','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['kundli','Kundli','M4 4h16v16H4zM9 4v16M15 4v16M4 9h16M4 15h16'],['book','Book','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],['offers','Offers','M3 11V4h7l11 11-7 6zM7.5 8h.01'],['owner','Owner','M5 20V10M12 20V4M19 20v-7']];
+$('nav').innerHTML=V.map(v=>`<a href="#${v[0]}"><svg viewBox="0 0 24 24"><path d="${v[2]}"/></svg>${v[1]}</a>`).join('');
+function show(){const h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'home';V.forEach((v,i)=>{$('v-'+v[0]).hidden=v[0]!==h;const a=$('nav').children[i];v[0]===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('hero').hidden=h!=='home';scrollTo(0,0)}
+function go(h){location.hash=h;show()}
+addEventListener('hashchange',show);
+rashi();kundli();slots();price();lists();offers();sms();show();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
