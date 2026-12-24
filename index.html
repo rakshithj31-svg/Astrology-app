@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Astrology with Abindra app</title>
-<meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a basic South Indian birth chart, book a consultation and claim offers. An owner view drafts SMS campaigns and compares where customers came from. Deep wine and antique gold look with a temple tower and zodiac wheel.">
+<meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a basic South Indian birth chart, request a consultation on WhatsApp and claim offers. An owner view drafts SMS campaigns and compares where customers came from. Deep wine and antique gold look with a temple tower and zodiac wheel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap">
 <style>
@@ -78,6 +78,7 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <style>
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .slots button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px}.slots [aria-pressed=true]{background:var(--g);color:#3a0911;font-weight:600}
+.wa{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:10px;background:#1f7a4d;color:#fff;padding:12px;margin:12px 0}
 .tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}.tot b{font:400 30px "Rozha One",Georgia,serif}
 </style>
 <section id="v-book" hidden>
@@ -88,8 +89,8 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <div class="two"><label>Name<input id="cname" autocomplete="name"></label><label>Mobile<input id="mob" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digits"></label></div>
 <label class="chk"><input type="checkbox" id="okk">Send me offers by SMS. I can stop them at any time.</label>
 <div class="tot"><span id="disc"></span><b id="tot"></b></div>
-<button class="go" id="bk">Book this time</button><p id="bmsg" role="status"></p>
-<h2>My bookings</h2><div id="mine"></div>
+<button class="go" id="bk">Continue to WhatsApp</button><p id="bmsg" role="status"></p>
+<h2>My booking requests</h2><div id="mine"></div>
 </section>
 
 <style>
@@ -192,12 +193,16 @@ $('slots').onclick=e=>{const b=e.target.closest('button');if(b){st.slot=b.textCo
 const cost=()=>{const p=S[+$('svc').value][2],o=O.find(o=>o[0]===st.code);return Math.round(p*(1-(o?o[1]:0)/100))};
 function price(){const o=O.find(o=>o[0]===st.code);$('tot').textContent=rup(cost());$('disc').textContent=o?`${o[0]}: ${o[1]}% off applied`:'Total'}
 $('svc').onchange=price;
-function lists(){const h=st.b.map((b,i)=>`<div class="card"><h3>${esc(b.s)}</h3><p>${esc(b.d)}, ${esc(b.t)}. ${esc(b.h)}. ${rup(+b.p||0)}</p><p>${esc(b.n)}</p><button data-x="${i}">Cancel booking</button></div>`).join('')||'<p>No bookings yet.</p>';$('mine').innerHTML=h;$('obs').innerHTML=h;$('bn').textContent=st.b.length}
+// Business WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX. While empty, WhatsApp asks which contact to send to.
+const WA='';
+const wa=b=>'https://wa.me/'+WA+'?text='+encodeURIComponent(`Namaste, I want to book a ${b.s} on ${b.d} at ${b.t} (${b.h}). Price shown: ${rup(+b.p||0)}. Name: ${b.n}. Please confirm.`);
+const wl=b=>`<a class="wa" target="_blank" rel="noopener" href="${esc(wa(b))}">Send on WhatsApp</a>`;
+function lists(){const h=st.b.map((b,i)=>`<div class="card"><h3>${esc(b.s)}</h3><p>${esc(b.d)}, ${esc(b.t)}. ${esc(b.h)}. ${rup(+b.p||0)}</p><p>${esc(b.n)}</p>${wl(b)}<button data-x="${i}">Remove from my list</button></div>`).join('')||'<p>No bookings yet.</p>';$('mine').innerHTML=h;$('obs').innerHTML=h;$('bn').textContent=st.b.length}
 $('mine').onclick=$('obs').onclick=e=>{const x=e.target.dataset.x;if(x!=null){st.b.splice(+x,1);save();lists()}};
 $('bk').onclick=()=>{const n=$('cname').value.trim(),m=$('mob').value.replace(/\D/g,'').slice(-10),d=$('day').value,say=t=>$('bmsg').textContent=t;
 if(!d||d<iso(new Date))return say('Choose a date from today onwards.');if(!st.slot)return say('Choose a time.');if(!n)return say('Enter your name.');if(!/^[5-9]\d{9}$/.test(m))return say('Enter a 10 digit mobile number.');
 if(st.b.some(b=>b.k===d&&b.t===st.slot))return say('That time is taken. Choose another.');
-st.b.unshift({k:d,d:new Date(d+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),t:st.slot,h:$('how').value,s:S[+$('svc').value][0],p:cost(),n});st.code='';st.slot='';$('cname').value='';$('mob').value='';$('okk').checked=false;save();lists();slots();price();offers();say('Saved in this demo. No real appointment or payment was made.')};
+st.b.unshift({k:d,d:new Date(d+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),t:st.slot,h:$('how').value,s:S[+$('svc').value][0],p:cost(),n});st.code='';st.slot='';$('cname').value='';$('mob').value='';$('okk').checked=false;save();lists();slots();price();offers();$('bmsg').innerHTML='<b>One more step:</b> send your request on WhatsApp. Your time is booked only after we reply to confirm.'+wl(st.b[0])};
 function offers(){$('offs').innerHTML=O.slice(0,2).map(o=>`<div class="off"><b>${o[1]}%<br>off</b><div><h3>${o[2]}</h3><p>${o[3]}</p><button data-c="${o[0]}">${st.code===o[0]?'Applied':'Use '+o[0]}</button></div></div>`).join('')}
 function use(c){st.code=c;save();offers();price()}
 $('offs').onclick=e=>{const c=e.target.dataset.c;if(c){use(c);go('book')}};
