@@ -25,8 +25,10 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 .top{max-width:720px;margin:auto;color:#fbeed3;position:relative;overflow:hidden}
 .top svg{display:block;width:100%;aspect-ratio:400/260}
 .top div{position:absolute;left:max(16px,calc(50% - 344px));top:46px;width:min(56%,300px)}
+#upd{max-width:720px;margin:auto;padding:16px;background:var(--g);color:#2b0711}#upd b{display:block;font:400 21px/1.2 "Rozha One",Georgia,serif}#upd div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#upd a,#upd button{display:grid;place-content:center;min-height:46px;border-radius:10px;font-weight:600;text-decoration:none}#upd a{background:#6d1230;color:#fbeed3}#upd button{background:none;border:1.5px solid #6d1230;color:#2b0711}#upd[hidden]{display:none}
 .top p{font-size:17px;max-width:150px}
 </style>
+<div id="upd" role="status" hidden><b>New version ready</b><span>Update to get the latest features and fixes.</span><div><a id="updgo" target="_blank" rel="noopener">Update now</a><button id="updno">Later</button></div></div>
 <header class="top" id="hero">
 <svg viewBox="0 0 400 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#22060f"/><stop offset="1" stop-color="#8e1d3a"/></linearGradient></defs>
@@ -313,6 +315,10 @@ $('nav').innerHTML=V.slice(0,5).map(v=>`<a href="#${v[0]}"><svg viewBox="0 0 24 
 function show(){const h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'home';V.forEach((v,i)=>{$('v-'+v[0]).hidden=v[0]!==h;const a=$('nav').children[i];if(!a)return;v[0]===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('hero').hidden=h!=='home';scrollTo(0,0)}
 function go(h){location.hash=h;show()}
 addEventListener('hashchange',show);
+// update check: the Android build fills in its own number; 0 (the web demo) skips the check
+const APPV=0,GH='rakshithj31-svg/Astrology-app';let later=0;
+async function upcheck(){if(!APPV)return;try{const q=await fetch('https://api.github.com/repos/'+GH+'/releases/latest',{cache:'no-store'});if(!q.ok)return;const m=/^test-(\d{1,6})$/.exec((await q.json()).tag_name),n=m?+m[1]:0;if(n>APPV&&n!==later){$('updgo').href=`https://github.com/${GH}/releases/download/test-${n}/astrology-with-abindra.apk`;$('upd').hidden=false;$('updno').onclick=()=>{later=n;$('upd').hidden=true}}}catch{}}
+upcheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upcheck()});
 rashi();kundli();slots();price();lists();offers();sms();show();
 }
 </script>
