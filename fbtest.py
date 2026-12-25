@@ -18,7 +18,7 @@ srv=subprocess.Popen(['python3','-m','http.server','8765','-d','site'],stderr=su
 with P() as p:
     b=p.chromium.launch()
     def ph():
-        g=b.new_context(viewport={'width':390,'height':844},timezone_id='Asia/Kolkata').new_page();g.on('pageerror',lambda e:(print('PAGEERR',e),fails.append('pageerror')));g.goto('http://127.0.0.1:8765/');return g
+        g=b.new_context(viewport={'width':390,'height':844},timezone_id='Asia/Kolkata').new_page();g.on('pageerror',lambda e:(print('PAGEERR',e),fails.append('pageerror')));g.on('response',lambda r:r.status>=400 and print('Error-http',r.status,r.request.method,r.url[:140],r.text()[:200].replace(chr(10),' ')));g.on('requestfailed',lambda r:print('Error-net',r.method,r.url[:140],r.failure));g.on('console',lambda m:m.type=='error' and print('Error-con',m.text[:250]));g.set_default_timeout(8000);g.goto('http://127.0.0.1:8765/');return g
     go=lambda g,v:(g.evaluate(f"location.hash='{v}'"),g.wait_for_timeout(500))
     shot=lambda g,n:g.screenshot(path=f'shots/{n}.png')
     def signup(g,name,mob,mail,pw,via=True):
@@ -29,7 +29,7 @@ with P() as p:
     go(g,'book');g.click('#slots button >> nth=1');g.fill('#cname','Lakshmi');g.fill('#mob','9000000001');g.click('#bk');g.wait_for_timeout(300)
     ck('booking asks for login',g.is_visible('#a-out'));shot(g,'2login')
     signup(g,'Lakshmi','9000000001','lak@example.com','short');g.click('#ago');ck('weak password refused','8 characters' in g.inner_text('#amsg'))
-    g.fill('#apass','Lotus12345');g.click('#ago');ck('consent needed','privacy' in g.inner_text('#amsg'));g.check('#aok');shot(g,'3create');g.click('#ago');g.wait_for_selector('#a-ver:not([hidden])');shot(g,'4verify')
+    g.fill('#apass','Lotus12345');g.click('#ago');ck('consent needed','privacy' in g.inner_text('#amsg'));g.check('#aok');shot(g,'3create');g.click('#ago');g.wait_for_timeout(1500);print('Error? msg:',g.inner_text('#amsg') if g.is_visible('#amsg') else '-');g.wait_for_selector('#a-ver:not([hidden])');shot(g,'4verify')
     g.click('#vdone');g.wait_for_timeout(700);ck('unverified stays out','Not confirmed' in g.inner_text('#vst'))
     U.urlopen(oob('lak@example.com','VERIFY_EMAIL'));g.click('#vdone');g.wait_for_timeout(1200)
     ck('returns to booking with details kept',g.is_visible('#v-book') and g.input_value('#cname')=='Lakshmi' and g.locator('#slots [aria-pressed=true]').count()==1)
