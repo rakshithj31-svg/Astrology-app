@@ -1,6 +1,7 @@
 name: Build Android app
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,20 +21,33 @@ jobs:
         run: |
           mkdir -p www assets
           cp index.html www/
+          sed -i "s|<meta charset=\"utf-8\">|&<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'\">|" www/index.html
+          grep -q Content-Security-Policy www/index.html
           cp icon.png assets/logo.png
           npm init -y
-          npm i @capacitor/core@8 @capacitor/android@8 @capacitor/cli@8 @capacitor/assets@3
+          npm i @capacitor/core@8 @capacitor/android@8 @capacitor/app@8 @capacitor/cli@8 @capacitor/assets@3
           npx cap init "Astrology with Abindra" com.astrologywithabindra.app --web-dir www
+          echo '{"appId":"com.astrologywithabindra.app","appName":"Astrology with Abindra","webDir":"www","backgroundColor":"#22060f","plugins":{"SystemBars":{"style":"DARK"}}}' > capacitor.config.json
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor "#22060f" --iconBackgroundColorDark "#22060f" --splashBackgroundColor "#22060f" --splashBackgroundColorDark "#22060f"
+      - name: Secure settings
+        run: |
+          sed -i 's/android:allowBackup="true"/android:allowBackup="false" android:usesCleartextTraffic="false"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'allowBackup="false"' android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"0.${{ github.run_number }}\"/" android/app/build.gradle
+          sed -i '/name="AppTheme.NoActionBar"/a\        <item name="android:windowBackground">@color/wine</item>' android/app/src/main/res/values/styles.xml
+          echo '<?xml version="1.0" encoding="utf-8"?><resources><color name="wine">#22060f</color></resources>' > android/app/src/main/res/values/wine.xml
+          grep -q '@color/wine' android/app/src/main/res/values/styles.xml
       - name: Build the app
         run: |
           cd android
-          mkdir -p ~/.android
-          cp ../test-only.keystore ~/.android/debug.keystore
           chmod +x gradlew
-          ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../astrology-with-abindra.apk
+          ./gradlew assembleRelease lintRelease
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          $BT/apksigner sign --ks ../test-only.keystore --ks-pass pass:android --out ../astrology-with-abindra.apk aligned.apk
+          $BT/apksigner verify --verbose ../astrology-with-abindra.apk | head -6
+          $BT/aapt2 dump badging ../astrology-with-abindra.apk | grep -E "^package|dkVersion|permission|debuggable"
       - name: Put it in Releases
         env:
           GH_TOKEN: ${{ github.token }}
