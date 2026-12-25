@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Astrology with Abindra app</title>
-<meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a South Indian birth chart with all nine grahas, navamsa and dasha periods, request a consultation or a live class on WhatsApp, and claim offers. An owner view drafts SMS campaigns. Deep wine and antique gold look with a temple tower and zodiac wheel.">
+<meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a South Indian birth chart with all nine grahas, navamsa and dasha periods, request a consultation or a live class on WhatsApp, try a class lobby, and claim offers. An owner view drafts SMS campaigns. Deep wine and antique gold look with a temple tower and zodiac wheel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#22060f;--card:#360e1c;--ink:#fbeed3;--red:#6d1230;--gold:#e2b755;--line:#80552f;--link:#f2d083;--g:linear-gradient(135deg,#f9e6ad,#dcab4b 55%,#b98228)}
@@ -120,6 +120,20 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <h2>Live classes</h2><p>Register on WhatsApp and we will send you the joining details.</p>
 <div id="cls"></div>
 </section>
+<style>
+.lob{text-align:center}.lob .ring{width:132px;height:132px;margin:8px auto 18px;border-radius:50%;border:2px solid var(--gold);display:grid;place-content:center;background:var(--red);animation:lp 2.4s ease-in-out infinite}.lob .ring svg{width:64px;height:64px;fill:none;stroke:#f2d083;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}@keyframes lp{50%{transform:scale(1.06)}}
+.stage{aspect-ratio:4/3;border-radius:16px;border:1px solid var(--gold);background:linear-gradient(160deg,#54172f,#180309);display:grid;place-content:center;text-align:center;padding:20px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.ctl button:not(.go),.alt{border:1.5px solid var(--line);border-radius:10px;background:none;padding:9px 14px}.ctl [aria-pressed=true]{background:var(--g);color:#2b0711}.alt{width:100%;margin-top:10px}
+.pre{border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:14px;margin:14px 0}
+</style>
+<section id="v-lobby" hidden>
+<h2>Join the class</h2>
+<p class="pre">Preview. Online classes are being set up, so no real class opens from here yet.</p>
+<div id="l-in"><p>Enter your name and the class code we sent you after registration.</p><label>Your name<input id="lname" autocomplete="name" maxlength="60"></label><label>Class code<input id="lcode" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="PRSH-XXXX-XXXX"></label><button class="go" id="lgo" style="margin-top:16px">Enter the lobby</button><p id="lmsg" role="status"></p><p class="small">To try the preview, use code DEMO.</p></div>
+<div id="l-wait" class="card lob" hidden><div class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18q-2 6-9 6t-9-6zM12 11q-4-3 0-8 4 5 0 8z"/></svg></div><h3 id="lwho"></h3><p role="status">Please wait. Your teacher will let you in.</p><p class="small" id="lsince"></p><button class="alt" id="lout">Leave the lobby</button></div>
+<div id="l-room" hidden><div class="stage"><h3 id="rcls"></h3><p>You are in. The class video will play here once it is connected.</p></div><div class="ctl"><button id="hand" aria-pressed="false">Raise hand</button><button id="rout">Leave class</button></div></div>
+<div id="l-no" class="card lob" hidden><h3>You were not let in</h3><p>Please check your registration with us on WhatsApp.</p><div id="lwa"></div><button class="alt" id="lagain">Try again</button></div>
+</section>
 <section id="v-offers" hidden>
 <h2>Offers for you</h2><div id="offs"></div><p class="small">Sample offers.</p>
 <div class="card"><h3>Have a pamphlet code?</h3><label>Code<input id="code" placeholder="Try JAYANAGAR" autocapitalize="characters"></label><button class="go" id="use">Use code</button><p id="cmsg" role="status"></p></div>
@@ -132,6 +146,9 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 </style>
 <section id="v-owner" hidden>
 <h2>Owner desk</h2>
+<h2>Class lobby</h2><p class="pre">Preview. For now this shows only students on this phone. Students on other phones will appear once the online database is connected.</p>
+<div id="oq"></div>
+<div class="card"><h3>Student codes</h3><label>Student name<input id="kname" maxlength="60" autocomplete="off"></label><button class="go" id="kadd" style="margin-top:12px">Create code</button><p id="kmsg" role="status"></p><div id="klist"></div></div>
 <div class="fig"><div><b>420</b>customers</div><div><b>268</b>agreed to SMS</div><div><b id="bn">0</b>bookings on this phone</div></div>
 <p class="small">Sample customer figures.</p>
 <h2>SMS campaign</h2>
@@ -306,14 +323,29 @@ $('snd').onclick=()=>$('smsg').textContent=$('msg').value.trim()?`Ready for ${$(
 // classes: n name, w when, a about, was old fee, fee registration fee, link (paste a Zoom or Meet https link to show Join session)
 const CL=[{n:'Parashara Parayana',w:'From 20 December 2026, at Brahma muhurta',a:'Held in the early morning, before sunrise. There is no class fee, only a one-time registration fee.',was:850,fee:650,link:''}];
 const wa2=t=>`<a class="wa" target="_blank" rel="noopener" href="${esc('https://wa.me/'+WA+'?text='+encodeURIComponent(t))}">`;
-$('cls').innerHTML=CL.map(c=>`<div class="card cl"><h3>${c.n}</h3><p class="when">${c.w}</p><p>${c.a}</p><p>Registration fee</p><p class="fee"><s aria-label="Earlier ${rup(c.was)}">${rup(c.was)}</s> ${rup(c.fee)}</p>${/^https:\/\//.test(c.link)?`<a class="wa" target="_blank" rel="noopener" href="${esc(c.link)}">Join session</a>`:''}${wa2(`Namaste, I want to register for ${c.n} (${c.w}). Registration fee shown: ${rup(c.fee)}. Please send me the timing and joining details.`)}Register on WhatsApp</a><p class="small">We reply with the exact time, payment and joining details.</p></div>`).join('');
+$('cls').innerHTML=CL.map(c=>`<div class="card cl"><h3>${c.n}</h3><p class="when">${c.w}</p><p>${c.a}</p><p>Registration fee</p><p class="fee"><s aria-label="Earlier ${rup(c.was)}">${rup(c.was)}</s> ${rup(c.fee)}</p>${/^https:\/\//.test(c.link)?`<a class="wa" target="_blank" rel="noopener" href="${esc(c.link)}">Join session</a>`:''}${wa2(`Namaste, I want to register for ${c.n} (${c.w}). Registration fee shown: ${rup(c.fee)}. Please send me the timing and joining details.`)}Register on WhatsApp</a><button class="go" data-join="1">Join the class</button><p class="small">New here? Register first. We reply with the exact time, payment and your class code.</p></div>`).join('');
 $('live').innerHTML=`<span class="small">Registration open</span><b>${CL[0].n}</b><span>${CL[0].w}</span><i>Register</i>`;$('live').onclick=()=>go('classes');
 {const f=[],seen={};for(let i=0;i<32&&f.length<4;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),e=sky(Date.parse(iso(d)+'T06:30:00+05:30'),12.97,77.59).el,t=Math.floor(e/12),n={10:'Shukla Ekadashi',14:'Purnima',25:'Krishna Ekadashi',29:'Amavasya'}[t];if(n&&!seen[n]){seen[n]=1;f.push([n,d])}}
 $('days').innerHTML=f.map(x=>`<div class="dy"><b>${x[0]}</b><span>${x[1].toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('')}
+// class lobby (preview: kept on this phone only; replace with the online database and video service)
+if(!Array.isArray(st.k))st.k=[];st.k=st.k.filter(x=>x&&typeof x.c==='string');if(!st.cl||typeof st.cl!=='object')st.cl=null;
+function lobby(){const c=st.cl,s=c?c.s:'in';for(const x of['in','wait','room','no'])$('l-'+x).hidden=x!==s;
+if(c){$('lwho').textContent='Namaste, '+c.n;$('lsince').textContent='Waiting since '+c.t;$('rcls').textContent=CL[0].n}
+$('oq').innerHTML=c&&c.s==='wait'?`<div class="card"><h3>${esc(c.n)}</h3><p>Waiting since ${esc(c.t)}. Code ${esc(c.c)}</p><div class="ctl"><button class="go" data-a="room">Admit</button><button data-a="no">Decline</button></div></div>`:c&&c.s==='room'?`<div class="card"><h3>${esc(c.n)}</h3><p>In the class</p><button data-a="no">Remove from class</button></div>`:'<p>No one is waiting.</p>';
+$('klist').innerHTML=st.k.map((k,i)=>`<div class="dy"><span><b>${esc(k.c)}</b><br>${esc(k.n)}</span><button data-k="${i}">Cancel</button></div>`).join('')}
+const setc=v=>{st.cl=v;save();lobby()};
+$('cls').onclick=e=>{if(e.target.dataset.join)go('lobby')};
+$('lgo').onclick=()=>{const n=$('lname').value.trim(),c=$('lcode').value.trim().toUpperCase(),say=t=>$('lmsg').textContent=t;if(!n)return say('Enter your name.');if(!c)return say('Enter your class code.');if(c!=='DEMO'&&!st.k.some(k=>k.c===c))return say('That code is not valid. Check the code we sent you on WhatsApp.');say('');$('lname').value='';$('lcode').value='';setc({s:'wait',n,c,t:new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})});scrollTo(0,0)};
+$('lout').onclick=$('rout').onclick=$('lagain').onclick=()=>{$('hand').setAttribute('aria-pressed',false);$('hand').textContent='Raise hand';setc(null)};
+$('hand').onclick=()=>{const on=$('hand').getAttribute('aria-pressed')!=='true';$('hand').setAttribute('aria-pressed',on);$('hand').textContent=on?'Hand raised':'Raise hand'};
+$('oq').onclick=e=>{const a=e.target.dataset.a;if(a&&st.cl)setc({...st.cl,s:a})};
+$('kadd').onclick=()=>{const n=$('kname').value.trim();if(!n)return $('kmsg').textContent='Enter the student name.';const A='23456789ABCDEFGHJKMNPQRSTUVWXYZ',v=[];while(v.length<8){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<248)v.push(A[x%31])}const c='PRSH-'+v.slice(0,4).join('')+'-'+v.slice(4).join('');st.k.unshift({c,n});save();$('kname').value='';$('kmsg').textContent='Code for '+n+': '+c+'. It works only on this phone for now.';lobby()};
+$('klist').onclick=e=>{const i=e.target.dataset.k;if(i!=null){const k=st.k.splice(+i,1)[0];if(st.cl&&k&&st.cl.c===k.c)st.cl=null;save();lobby()}};
+$('lwa').innerHTML=wa2('Namaste, I could not enter the class. Please check my registration for '+CL[0].n+'.')+'Message us on WhatsApp</a>';lobby();
 // navigation
-const V=[['home','Home','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['kundli','Kundli','M4 4h16v16H4zM9 4v16M15 4v16M4 9h16M4 15h16'],['book','Book','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],['classes','Classes','M3 5h18v12H3zM10 8.500l5 2.500-5 2.500zM8 21h8'],['offers','Offers','M3 11V4h7l11 11-7 6zM7.5 8h.01'],['owner','Owner','M5 20V10M12 20V4M19 20v-7']];
+const V=[['home','Home','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['kundli','Kundli','M4 4h16v16H4zM9 4v16M15 4v16M4 9h16M4 15h16'],['book','Book','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],['classes','Classes','M3 5h18v12H3zM10 8.500l5 2.500-5 2.500zM8 21h8'],['offers','Offers','M3 11V4h7l11 11-7 6zM7.5 8h.01'],['lobby','Lobby',''],['owner','Owner','M5 20V10M12 20V4M19 20v-7']];
 $('nav').innerHTML=V.slice(0,5).map(v=>`<a href="#${v[0]}"><svg viewBox="0 0 24 24"><path d="${v[2]}"/></svg>${v[1]}</a>`).join('');
-function show(){const h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'home';V.forEach((v,i)=>{$('v-'+v[0]).hidden=v[0]!==h;const a=$('nav').children[i];if(!a)return;v[0]===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('hero').hidden=h!=='home';scrollTo(0,0)}
+function show(){const h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'home';V.forEach((v,i)=>{$('v-'+v[0]).hidden=v[0]!==h;const a=$('nav').children[i];if(!a)return;v[0]===(h==='lobby'?'classes':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('hero').hidden=h!=='home';scrollTo(0,0)}
 function go(h){location.hash=h;show()}
 addEventListener('hashchange',show);
 // update check: the Android build fills in its own number; 0 (the web demo) skips the check
