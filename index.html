@@ -65,6 +65,8 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 </section>
 
 <style>
+.pl label{margin-bottom:4px}#pbtn{width:100%;min-height:46px;text-align:left;padding:9px 38px 9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23f2d083' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;margin-bottom:12px}
+#ppan{border:1.5px solid var(--gold);border-radius:12px;background:var(--card);padding:10px;margin:-4px 0 14px}#pls{max-height:264px;overflow-y:auto;margin-top:8px;overscroll-behavior:contain}#pls button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 6px;line-height:1.25}#pls button small{display:block;font-size:14px;color:#d9bfa6}#pls [aria-selected=true]{background:var(--red)}#pls p{padding:6px}
 .kun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--line);max-width:430px;margin:14px auto;background:var(--card)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.seg button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px}.seg [aria-pressed=true]{background:var(--g);color:#2b0711;font-weight:600}
 .gr{width:100%;border-collapse:collapse;font-size:15px}.gr th{text-align:left;color:var(--link);font-weight:600}.gr td,.gr th{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.gr small{display:block;font-size:13px;color:#d9bfa6}
@@ -76,7 +78,8 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <section id="v-kundli" hidden>
 <h2>Make your kundli</h2>
 <div class="two"><label>Birth date<input type="date" id="bdate" min="1900-01-01" value="1995-08-15"></label><label>Birth time<input type="time" id="btime" value="06:30"></label></div>
-<div class="two"><label>State<select id="bstate"></select></label><label>District<select id="bcity"></select></label></div>
+<div class="pl"><label id="pll" for="pbtn">Birth place</label><button type="button" id="pbtn" aria-haspopup="listbox" aria-expanded="false"></button><input type="hidden" id="bplace" value="Karnataka|Bengaluru Urban">
+<div id="ppan" hidden><input id="pq" type="text" placeholder="Type a district or state" aria-label="Search district or state" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="pls" role="listbox" aria-label="Districts"></div></div></div>
 <button class="go" id="mk">Show my chart</button>
 <div class="seg" id="kseg" role="group" aria-label="Chart type"><button aria-pressed="true">Rashi chart</button><button aria-pressed="false">Navamsa</button></div>
 <div class="kun" id="kun"></div><p class="small" id="kkey"></p>
@@ -243,9 +246,18 @@ const IC=['M3 3h18v18H3zM3 3l18 18M21 3L3 21M12 3l9 9-9 9-9-9z','M15 12a6 6 0 1 
 $('svcs').innerHTML=S.map((s,i)=>`<button class="svc" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[i]}"/></svg><span><b>${s[0]}</b><span>${s[1]}</span></span><strong>${rup(s[2])}</strong></button>`).join('');
 $('svcs').onclick=e=>{const b=e.target.closest('button');if(b){$('svc').value=b.dataset.i;price();go('book')}};
 $('svc').innerHTML=S.map((s,i)=>`<option value="${i}">${s[0]}`).join('');
-$('bstate').innerHTML=Object.keys(DT).map(c=>`<option>${c}`).join('');$('bstate').value='Karnataka';
-function dist(){$('bcity').innerHTML=DT[$('bstate').value].map((x,i)=>`<option value="${i}">${x[0]}`).join('')}
-dist();$('bcity').value=DT.Karnataka.findIndex(x=>x[0]==='Bengaluru Urban');$('bstate').onchange=dist;
+// old and town names people may type
+const AK={'Bengaluru Urban':'bangalore city','Bengaluru Rural':'bangalore','Mysuru':'mysore','Dakshina Kannada':'mangalore mangaluru','Belagavi':'belgaum','Kalaburagi':'gulbarga','Vijayapura':'bijapur','Ballari':'bellary','Shivamogga':'shimoga','Tumakuru':'tumkur','Vijayanagara':'hospet hosapete','Uttara Kannada':'karwar sirsi','Dharwad':'hubli hubballi','Kodagu':'coorg madikeri','Chikkamagaluru':'chikmagalur','Chikkaballapura':'chikballapur','Davanagere':'davangere','Prayagraj':'allahabad','Ayodhya':'faizabad','Varanasi':'banaras kashi','Gautam Buddha Nagar':'noida','Gurugram':'gurgaon','Kolkata':'calcutta','Chennai':'madras','Mumbai City':'bombay','Mumbai Suburban':'bombay','Pune':'poona','Vadodara':'baroda','Ernakulam':'kochi cochin','Thiruvananthapuram':'trivandrum','Kozhikode':'calicut','Tiruchirappalli':'trichy','Visakhapatnam':'vizag','Krishnagiri':'hosur','Kachchh':'kutch bhuj','Puducherry':'pondicherry'};
+const PL=Object.keys(DT).flatMap(t=>DT[t].map(x=>({k:t+'|'+x[0],d:x[0],t,x,q:(x[0]+' '+(AK[x[0]]||'')+' '+t).toLowerCase()})));window.PL=PL;window.AK=AK;
+const place=()=>PL.find(p=>p.k===$('bplace').value)||PL.find(p=>p.d==='Bengaluru Urban'),plab=()=>$('pbtn').textContent=place().d+', '+place().t;
+function plist(){const w=$('pq').value.trim().toLowerCase().split(/[\s,]+/).filter(Boolean),m=PL.filter(p=>w.every(a=>p.q.includes(a))),v=place().k,rank=p=>w.length&&p.d.toLowerCase().startsWith(w[0])?0:w.length&&p.q.split(' ').some(a=>a.startsWith(w[0]))?1:2;
+if(w.length)m.sort((a,b)=>rank(a)-rank(b)||(b.d==='Bengaluru Urban')-(a.d==='Bengaluru Urban'));else m.sort((a,b)=>(b.t===place().t)-(a.t===place().t));
+$('pls').innerHTML=m.map(p=>`<button type="button" role="option" data-k="${esc(p.k)}" aria-selected="${p.k===v}">${p.d}<small>${p.t}</small></button>`).join('')||'<p>No match. Try another spelling, or type your state and choose the nearest district.</p>';$('pls').scrollTop=0}
+function popen(o){$('ppan').hidden=!o;$('pbtn').setAttribute('aria-expanded',o);if(o){$('pq').value='';plist();$('pq').focus()}}
+function pset(k){$('bplace').value=k;$('bplace').dispatchEvent(new Event('input',{bubbles:true}));plab();popen(false);kundli();$('pbtn').focus({preventScroll:true})}
+$('pbtn').onclick=()=>popen($('ppan').hidden);$('pq').oninput=plist;$('bplace').onchange=()=>{plab();kundli()};
+$('pq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=$('pls').querySelector('button');if(b&&$('pq').value.trim())pset(b.dataset.k)}else if(e.key==='Escape'){popen(false);$('pbtn').focus()}};
+$('pls').onclick=e=>{const b=e.target.closest('button');if(b)pset(b.dataset.k)};plab();
 const GN={La:['Lagna','Ascendant'],Su:['Surya','Sun'],Mo:['Chandra','Moon'],Ma:['Mangala','Mars'],Me:['Budha','Mercury'],Ju:['Guru','Jupiter'],Ve:['Shukra','Venus'],Sa:['Shani','Saturn'],Ra:['Rahu','North node'],Ke:['Ketu','South node']},
 DL=[['Ketu',7],['Shukra',20],['Surya',6],['Chandra',10],['Mangala',7],['Rahu',18],['Guru',16],['Shani',19],['Budha',17]],PO=[[1,2],[1,3],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1],[1,1]];
 let nav9=false;
@@ -253,7 +265,7 @@ $('kkey').textContent='La Lagna, '+Object.keys(GN).slice(1).map(k=>k+' '+GN[k][1
 function kundli(){const d=$('bdate').value,t=$('btime').value,ms=Date.parse(d+'T'+t+':00+05:30'),bad=!d||!t?'Enter your birth date and time':ms>Date.now()?'Birth date cannot be in the future':!(ms>Date.parse('1900-01-01T00:00+05:30'))?'Enter a birth year from 1900 onwards':'';
 for(const i of['kun','kkey','kfull','kseg','kbook'])$(i).hidden=!!bad;$('kun').style.display=$('kseg').style.display=bad?'none':'';
 if(bad){$('ksum').textContent=bad;$('kmore').textContent='';return}
-const{o,R:rt}=graha(ms,...DT[$('bstate').value][+$('bcity').value].slice(1).map(Number)),at=Array.from({length:12},()=>[]);
+const{o,R:rt}=graha(ms,...place().x.slice(1).map(Number)),at=Array.from({length:12},()=>[]);
 for(const k in o)at[nav9?Math.floor(o[k]*.3)%12:sg(o[k])].push(k);
 $('kun').innerHTML=R.map((r,i)=>`<div style="grid-area:${PO[i].join('/')}">${r}<b>${at[i].map(k=>`<span>${k}</span>`).join('')}</b></div>`).join('')+`<div class="mid">${nav9?'Navamsa':'Rashi chart'}</div>`;
 $('ksum').textContent='Your rashi is '+R[sg(o.Mo)];$('kmore').textContent=`Janma nakshatra ${nk(o.Mo)}, pada ${Math.floor(o.Mo%(360/27)/(10/3))+1}. Lagna ${R[sg(o.La)]}.`;
