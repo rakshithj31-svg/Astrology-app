@@ -21,11 +21,21 @@ jobs:
         run: |
           mkdir -p www assets
           cp index.html www/
-          sed -i "s|<meta charset=\"utf-8\">|&<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'\">|" www/index.html
+          sed -i "s|<meta charset=\"utf-8\">|&<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.github.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'\">|" www/index.html
           grep -q Content-Security-Policy www/index.html
           sed -i "s/const APPV=0,/const APPV=${{ github.run_number }},/" www/index.html
           grep -q "const APPV=${{ github.run_number }}," www/index.html
           cp icon.png assets/logo.png
+          python3 - <<'PY'
+          import json,re
+          c=json.load(open('firebase-config.json'))
+          k,p=c['key'],c['project']
+          assert re.fullmatch(r'[\w-]*',k) and re.fullmatch(r'[a-z0-9-]*',p)
+          s=open('www/index.html').read()
+          a="FB={key:'',project:'',"
+          assert s.count(a)==1
+          open('www/index.html','w').write(s.replace(a,f"FB={{key:'{k}',project:'{p}',"))
+          PY
           npm init -y
           npm i @capacitor/core@8 @capacitor/android@8 @capacitor/app@8 @capacitor/cli@8 @capacitor/assets@3
           npx cap init "Astrology with Abindra" com.astrologywithabindra.app --web-dir www
