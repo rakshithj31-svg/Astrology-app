@@ -8,14 +8,11 @@ S=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${S%x*}; H=${S#*x
 echo "$S" >> shots/log.txt
 snap(){ adb exec-out screencap -p > shots/$1.png; }
 tab(){ adb shell input tap $((W*$1/100)) $((H*93/100)); sleep 3; }
-snap 1home
-tab 30; snap 2kundli
-adb shell input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*30/100)) 600; sleep 2; snap 3kundli
-tab 50; snap 4book
-tab 70; snap 5classes
-tab 90; snap 6offers
-adb shell input keyevent 4; sleep 2; snap 7back
-tab 50; adb shell input tap $((W*17/100)) $((H*37/100)); sleep 1; adb shell input tap $((W*22/100)) $((H*52/100)); sleep 1; adb shell input text Lakshmi; sleep 2; snap 8keyboard
+snap 1update
+adb shell input tap $((W*25/100)) $((H*15/100)); sleep 6; snap 2tap
+adb shell dumpsys activity activities | grep -E "topResumedActivity|dat=" | head -5 >> shots/log.txt
+adb shell am start -n com.astrologywithabindra.app/.MainActivity; sleep 3
+tab 30; adb shell input tap $((W/2)) $((H*32/100)); sleep 2; adb shell input text mysore; sleep 2; snap 3place
 adb logcat -d | grep -E "FATAL|AndroidRuntime|chromium.*(CONSOLE|Refused)|Capacitor/Console" | head -40 >> shots/log.txt
 adb shell pidof com.astrologywithabindra.app >> shots/log.txt
 true
