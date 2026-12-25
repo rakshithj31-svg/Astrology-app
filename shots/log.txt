@@ -1,0 +1,13 @@
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 5986 ms
+1080x2400
+    topResumedActivity=ActivityRecord{257762509 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t8}
+12-25 06:47:10.077  2141  2141 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:47:10.183  2141  2141 I AndroidRuntime: Using default boot image
+12-25 06:47:10.183  2141  2141 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:47:10.720  2141  2141 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 06:47:12.232  2141  2141 I AndroidRuntime: VM exiting with result code 0.
+2269
