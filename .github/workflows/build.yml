@@ -1,12 +1,11 @@
-name: Build Android app
+name: Login test
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [login-test]
 permissions:
   contents: write
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,40 +16,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Make the Android project
+      - run: |
+          npm i -g firebase-tools@15 >/dev/null 2>&1 || npm i -g firebase-tools >/dev/null
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install playwright && /tmp/v/bin/playwright install --with-deps chromium >/dev/null
+          firebase emulators:exec --project demo-astro --only auth,firestore "/tmp/v/bin/python -u fbtest.py"
+      - if: always()
         run: |
-          mkdir -p www assets
-          cp index.html www/
-          sed -i "s|<meta charset=\"utf-8\">|&<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'\">|" www/index.html
-          grep -q Content-Security-Policy www/index.html
-          sed -i "s/const APPV=0,/const APPV=${{ github.run_number }},/" www/index.html
-          grep -q "const APPV=${{ github.run_number }}," www/index.html
-          cp icon.png assets/logo.png
-          npm init -y
-          npm i @capacitor/core@8 @capacitor/android@8 @capacitor/app@8 @capacitor/cli@8 @capacitor/assets@3
-          npx cap init "Astrology with Abindra" com.astrologywithabindra.app --web-dir www
-          echo '{"appId":"com.astrologywithabindra.app","appName":"Astrology with Abindra","webDir":"www","backgroundColor":"#06203a","plugins":{"SystemBars":{"style":"DARK"}}}' > capacitor.config.json
-          npx cap add android
-          npx capacitor-assets generate --android --iconBackgroundColor "#06203a" --iconBackgroundColorDark "#06203a" --splashBackgroundColor "#06203a" --splashBackgroundColorDark "#06203a"
-      - name: Secure settings
-        run: |
-          sed -i 's/android:allowBackup="true"/android:allowBackup="false" android:usesCleartextTraffic="false"/' android/app/src/main/AndroidManifest.xml
-          grep -q 'allowBackup="false"' android/app/src/main/AndroidManifest.xml
-          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.$(printf %02d $((${{ github.run_number }}-12)))\"/" android/app/build.gradle
-          sed -i '/name="AppTheme.NoActionBar"/a\        <item name="android:windowBackground">@color/wine</item>' android/app/src/main/res/values/styles.xml
-          echo '<?xml version="1.0" encoding="utf-8"?><resources><color name="wine">#06203a</color></resources>' > android/app/src/main/res/values/wine.xml
-          grep -q '@color/wine' android/app/src/main/res/values/styles.xml
-      - name: Build the app
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleRelease lintRelease
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $BT/zipalign -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-          $BT/apksigner sign --ks ../test-only.keystore --ks-pass pass:android --out ../astrology-with-abindra.apk aligned.apk
-          $BT/apksigner verify --verbose ../astrology-with-abindra.apk | head -6
-          $BT/aapt2 dump badging ../astrology-with-abindra.apk | grep -E "^package|dkVersion|permission|debuggable"
-      - name: Put it in Releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "test-${{ github.run_number }}" astrology-with-abindra.apk --title "Test app ${{ github.run_number }}" --notes "Test version"
+          git config user.name ci; git config user.email ci@localhost
+          git checkout --orphan login-shots; git rm -rfq --cached .; git add -f shots; git commit -qm shots; git push -f origin login-shots

@@ -57,6 +57,7 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 .svc strong{font-size:18px;color:var(--link);white-space:nowrap}
 </style>
 <section id="v-home">
+<button class="svc" id="acbar" hidden><span><b id="acn"></b><span id="acs"></span></span><strong id="acg"></strong></button>
 <div class="pan"><h2>Today's panchanga</h2><p id="pdate"></p><div>Tithi<b id="tithi"></b></div><div>Nakshatra<b id="nak"></b></div><div>Moon in<b id="mrashi"></b></div><div>Rahu kala<b id="rahu"></b></div><p class="small">Calculated for right now. Rahu kala assumes a 6 am sunrise.</p></div>
 <button class="live" id="live"></button>
 <h2>Choose your rashi</h2><div class="ras" id="ras"></div>
@@ -64,7 +65,7 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <h2>Services</h2><div id="svcs"></div><p class="small">Sample services and prices.</p>
 <h2>Coming days</h2><div id="days"></div><p class="small">Worked out from the tithi at 6:30 am in Bengaluru. Vrata days can differ by tradition, so confirm with your astrologer.</p>
 <div class="card" id="ver" hidden><h3 id="vno"></h3><p id="vmsg" role="status"></p><button id="vchk">Check for updates</button></div>
-<p><a class="own" href="#owner">Owner desk (demo)</a></p>
+<p><a class="own" id="ownl" href="#owner">Owner desk (demo)</a></p>
 </section>
 
 <style>
@@ -134,6 +135,24 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <div id="l-room" hidden><div class="stage"><h3 id="rcls"></h3><p>You are in. The class video will play here once it is connected.</p></div><div class="ctl"><button id="hand" aria-pressed="false">Raise hand</button><button id="rout">Leave class</button></div></div>
 <div id="l-no" class="card lob" hidden><h3>You were not let in</h3><p>Please check your registration with us on WhatsApp.</p><div id="lwa"></div><button class="alt" id="lagain">Try again</button></div>
 </section>
+<style>.tab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.tab button{border:1.5px solid var(--line);background:none;border-radius:10px}.tab [aria-pressed=true]{background:var(--g);color:#03263a;font-weight:600}.lnk{background:none;border:0;padding:8px 0;color:var(--link);text-decoration:underline}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1px 12px;font-size:14px}.tag.confirmed{background:var(--g);color:#03263a}#v-account .go,#v-account .alt{margin-top:14px}</style>
+<section id="v-account" hidden>
+<div id="a-out"><h2 id="ah">Log in</h2><p id="awhy"></p><div class="tab" role="group" aria-label="Log in or create account"><button id="tin" aria-pressed="true">Log in</button><button id="tup" aria-pressed="false">Create account</button></div>
+<div id="aup" hidden><label>Full name<input id="aname" autocomplete="name" maxlength="60"></label><label>Mobile<input id="amob" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digits"></label></div>
+<label>Email<input id="amail" type="email" autocomplete="email" autocapitalize="none" maxlength="120"></label><label>Password<input id="apass" type="password" autocomplete="current-password" maxlength="100"></label><label class="chk"><input type="checkbox" id="ashow">Show password</label>
+<div id="aup2" hidden><p class="small">Use at least 8 characters with a letter and a number.</p><label class="chk"><input type="checkbox" id="aok">I agree to the privacy policy and to my details being used for my bookings.</label><button class="lnk" data-go="privacy">Read the privacy policy</button><label class="chk"><input type="checkbox" id="asms">Send me offers by SMS (optional).</label></div>
+<button class="go" id="ago">Log in</button><p id="amsg" role="status"></p><button class="lnk" id="aforgot">Forgot password?</button></div>
+<div id="a-ver" hidden><h2>Check your email</h2><div class="card"><p>We sent a link to <b id="vmail"></b>. Open it, then come back here. Look in spam if you do not see it.</p><button class="go" id="vdone">I have opened the link</button><button class="alt" id="vagain">Send the link again</button><p id="vst" role="status"></p></div><button class="lnk" data-out="1">Use a different account</button></div>
+<div id="a-in" hidden><h2>My account</h2><div class="card"><label>Full name<input id="pname" maxlength="60" autocomplete="name"></label><label>Mobile<input id="pmob" type="tel" inputmode="numeric" autocomplete="tel"></label><label class="chk"><input type="checkbox" id="psms">Send me offers by SMS.</label><p>Email: <span id="pmail"></span></p><button class="go" id="psave">Save</button><p id="pst" role="status"></p></div>
+<button class="alt" data-go="book">My bookings</button><button class="alt" id="pown" data-go="owner" hidden>Open Owner desk</button><button class="alt" data-out="1">Log out</button>
+<div class="card" style="margin-top:28px"><h3>Delete my account</h3><p>This removes your account, details and bookings for good.</p><label>Password<input id="dpass" type="password" autocomplete="current-password" maxlength="100"></label><button class="alt" id="dgo">Delete my account</button><p id="dst" role="status"></p></div></div>
+</section>
+<section id="v-privacy" hidden><h2>Privacy policy</h2><p>Astrology with Abindra keeps only what is needed to serve you.</p>
+<h3>What we keep</h3><p>Your name, mobile number, email, SMS choice and booking requests. Your password is stored by Google Firebase in a protected form that we cannot read.</p>
+<h3>Why</h3><p>To let you log in, to confirm and manage your bookings, and to contact you about them. We send offers only if you agree.</p>
+<h3>Who can see it</h3><p>You and the owner of this app. Google Firebase stores the data for us. We do not sell your details.</p>
+<h3>Birth details</h3><p>The birth date, time and place you enter for a kundli stay on your phone and are not sent to us.</p>
+<h3>Your choices</h3><p>You can change your details, stop offers or delete your account at any time in My account. For questions, message us on WhatsApp at +91 91646 49561.</p><button class="alt" data-go="account">Back</button></section>
 <section id="v-offers" hidden>
 <h2>Offers for you</h2><div id="offs"></div><p class="small">Sample offers.</p>
 <div class="card"><h3>Have a pamphlet code?</h3><label>Code<input id="code" placeholder="Try JAYANAGAR" autocapitalize="characters"></label><button class="go" id="use">Use code</button><p id="cmsg" role="status"></p></div>
@@ -158,7 +177,7 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <button class="go" id="snd">Check campaign</button><p id="smsg" role="status"></p>
 <h2>Where customers came from</h2><div id="src"></div>
 <p class="small">Sample figures. Print a different code on each pamphlet batch and at each public place, and this shows which one works.</p>
-<h2>Bookings</h2><div id="obs"></div>
+<h2>Bookings</h2><p id="obst" role="status"></p><div id="obs"></div><div id="ocust" hidden><h2>Customers</h2><div id="ous"></div></div>
 </section>
 </main>
 
@@ -306,11 +325,12 @@ $('svc').onchange=price;$('day').onchange=()=>{if(st.slot&&past(st.slot))st.slot
 const WA='919164649561';
 const wa=b=>'https://wa.me/'+WA+'?text='+encodeURIComponent(`Namaste, I want to book a ${b.s} on ${b.d} at ${b.t} (${b.h}). Price shown: ${rup(+b.p||0)}. Name: ${b.n}.${b.m?' Mobile: '+b.m+'.':''}${b.c?' Offer code: '+b.c+'.':''}${b.o?' Yes, send me offers by SMS.':''} Please confirm.`);
 const wl=b=>`<a class="wa" target="_blank" rel="noopener" href="${esc(wa(b))}">Send on WhatsApp</a>`;
-function lists(){const h=st.b.map((b,i)=>`<div class="card"><h3>${esc(b.s)}</h3><p>${esc(b.d)}, ${esc(b.t)}. ${esc(b.h)}. ${rup(+b.p||0)}</p><p>${esc(b.n)}</p>${wl(b)}<button data-x="${i}">Remove from my list</button></div>`).join('')||'<p>No bookings yet.</p>';$('mine').innerHTML=h;$('obs').innerHTML=h;$('bn').textContent=st.b.length}
-$('mine').onclick=$('obs').onclick=e=>{const x=e.target.dataset.x;if(x!=null){st.b.splice(+x,1);save();lists()}};
+function lists(){if(ON)return mineList();const h=st.b.map((b,i)=>`<div class="card"><h3>${esc(b.s)}</h3><p>${esc(b.d)}, ${esc(b.t)}. ${esc(b.h)}. ${rup(+b.p||0)}</p><p>${esc(b.n)}</p>${wl(b)}<button data-x="${i}">Remove from my list</button></div>`).join('')||'<p>No bookings yet.</p>';$('mine').innerHTML=h;$('obs').innerHTML=h;$('bn').textContent=st.b.length}
+$('mine').onclick=$('obs').onclick=e=>{if(ON)return bookAct(e);const x=e.target.dataset.x;if(x!=null){st.b.splice(+x,1);save();lists()}};
 $('bk').onclick=()=>{const n=$('cname').value.trim(),m=$('mob').value.replace(/\D/g,'').slice(-10),d=$('day').value,say=t=>$('bmsg').textContent=t;
 if(!d||d<iso(new Date))return say('Choose a date from today onwards.');if(!st.slot||past(st.slot))return say('Choose a time.');if(!n)return say('Enter your name.');if(!/^[6-9]\d{9}$/.test(m))return say('Enter a 10 digit mobile number.');
 if(st.b.some(b=>b.k===d&&b.t===st.slot))return say('That time is taken. Choose another.');
+if(ON)return sendBooking({name:n,mobile:m,service:S[+$('svc').value][0],day:d,time:st.slot,how:$('how').value,price:cost(),code:st.code,status:'new'},say);
 st.b.unshift({k:d,d:new Date(d+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),t:st.slot,h:$('how').value,s:S[+$('svc').value][0],p:cost(),n,m,c:st.code,o:$('okk').checked});st.code='';st.slot='';$('cname').value='';$('mob').value='';$('okk').checked=false;save();lists();slots();price();offers();$('bmsg').innerHTML='<b>One more step:</b> send your request on WhatsApp. Your time is booked only after we reply to confirm.'+wl(st.b[0])};
 function offers(){$('offs').innerHTML=O.slice(0,2).map(o=>`<div class="off"><b>${o[1]}%<br>off</b><div><h3>${o[2]}</h3><p>${o[3]}</p><button data-c="${o[0]}">${st.code===o[0]?'Applied':'Use '+o[0]}</button></div></div>`).join('')}
 function use(c){st.code=c;save();offers();price()}
@@ -320,6 +340,51 @@ function sms(){const v=$('msg').value.replaceAll('{name}','Lakshmi'),u=/[^\x00-\
 $('msg').oninput=$('seg').onchange=sms;
 $('snd').onclick=()=>$('smsg').textContent=$('msg').value.trim()?`Ready for ${$('seg').value} customers who agreed. Nothing was sent: real sending needs an SMS provider and DLT registration.`:'Write a message first.';
 {const s=[['Pamphlets, Jayanagar',148],['Metro station poster',112],['Temple street stall',86],['Friends and family',74]];$('src').innerHTML=s.map(a=>`<div class="row"><p><span>${a[0]}</span><b>${a[1]}</b></p><div class="bar"><i style="width:${a[1]/1.48}%"></i></div></div>`).join('')}
+// accounts (Firebase over REST). The build fills in key and project from firebase-config.json; while empty, accounts are off.
+const FB={key:'',project:'',a:'https://identitytoolkit.googleapis.com',t:'https://securetoken.googleapis.com',f:'https://firestore.googleapis.com'},ON=!!(FB.key&&FB.project);
+let u=null,tok='',texp=0,adm=false,prof=null,back='',up=false,busy=false;
+const mob10=v=>v.replace(/\D/g,'').slice(-10),mobOk=v=>/^[6-9]\d{9}$/.test(v),nd=d=>new Date(d+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const EM={EMAIL_EXISTS:'This email already has an account. Log in, or use Forgot password.',INVALID_LOGIN_CREDENTIALS:'Email or password is wrong.',EMAIL_NOT_FOUND:'Email or password is wrong.',INVALID_PASSWORD:'Email or password is wrong.',INVALID_EMAIL:'Check your email address.',USER_DISABLED:'This account is blocked. Please message us on WhatsApp.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes and try again.',WEAK_PASSWORD:'Choose a stronger password.',PERMISSION_DENIED:'That is not allowed for this account.',NET:'Could not connect. Check your internet and try again.'},emsg=e=>EM[String(e.message).split(' ')[0]]||'Something went wrong. Please try again.';
+async function http(url,o){let q;try{q=await fetch(url,o)}catch{throw Error('NET')}const j=await q.json().catch(()=>({}));if(!q.ok){const e=(Array.isArray(j)?j[0]:j).error||{};throw Object.assign(Error(q.status===403?'PERMISSION_DENIED':q.status===404?'NOT_FOUND':e.message||'ERR'),{status:q.status})}return j}
+const ap=(m,b)=>http(`${FB.a}/v1/accounts:${m}?key=${FB.key}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+function keep(j){tok=j.idToken||j.id_token;texp=Date.now()+(+(j.expiresIn||j.expires_in)-120)*1e3;st.rt=j.refreshToken||j.refresh_token;u={uid:j.localId||j.user_id,email:u?.email||'',ok:false};save()}
+async function token(force){if(!force&&tok&&Date.now()<texp)return tok;const j=await http(`${FB.t}/v1/token?key=${FB.key}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(st.rt)});const o=u;keep(j);if(o)u={...o,uid:u.uid};return tok}
+const enc=o=>({fields:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?{integerValue:String(v)}:{stringValue:v}]))}),dec=d=>({id:d.name.split('/').pop(),at:d.createTime,...Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,'integerValue'in v?+v.integerValue:Object.values(v)[0]]))});
+const fs=async(m,p,b)=>http(`${FB.f}/v1/projects/${FB.project}/databases/(default)/documents${p}`,{method:m,headers:{authorization:'Bearer '+await token(),...(b?{'content-type':'application/json'}:{})},body:b?JSON.stringify(b):undefined});
+const query=async w=>(await fs('POST',':runQuery',{structuredQuery:{from:[{collectionId:'bookings'}],...(w?{where:{fieldFilter:{field:{fieldPath:'uid'},op:'EQUAL',value:{stringValue:u.uid}}}}:{orderBy:[{field:{fieldPath:'day'},direction:'DESCENDING'}]}),limit:200}})).filter(x=>x.document).map(x=>dec(x.document));
+async function load(){const i=(await ap('lookup',{idToken:await token()})).users[0];u={uid:i.localId,email:i.email,ok:!!i.emailVerified};adm=false;prof=null;
+try{prof=dec(await fs('GET','/users/'+u.uid))}catch(e){if(e.message!=='NOT_FOUND')throw e}
+if(u.ok)try{await fs('GET','/admins/'+u.uid);adm=true}catch(e){if(e.message!=='NOT_FOUND')throw e}
+draw()}
+function out(){u=null;tok='';adm=false;prof=null;delete st.rt;save();$('mine').innerHTML=$('obs').innerHTML=$('ous').innerHTML='';for(const i of['apass','dpass','cname','mob'])$(i).value='';draw();mineList()}
+function draw(){if(!ON)return;$('a-out').hidden=!!u;$('a-ver').hidden=!u||u.ok;$('a-in').hidden=!u||!u.ok;$('acbar').hidden=false;$('acn').textContent=u?'Namaste'+(prof?', '+prof.name:''):'Log in or create account';$('acs').textContent=u?(u.ok?'My account and bookings':'Confirm your email to finish'):'Needed only to book or join a class';$('acg').textContent='Open';$('ownl').hidden=!adm;$('pown').hidden=!adm;
+if(u){$('vmail').textContent=$('pmail').textContent=u.email;if(prof){$('pname').value=prof.name;$('pmob').value=prof.mobile;$('psms').checked=prof.sms;if(!$('cname').value)$('cname').value=prof.name;if(!$('mob').value)$('mob').value=prof.mobile}}}
+const put=o=>fs('PATCH','/users/'+u.uid,enc(o));
+async function run(b,m,f){if(busy)return;busy=true;b.disabled=true;m.textContent='Please wait...';try{m.textContent=await f()||''}catch(e){m.textContent=emsg(e)}busy=false;b.disabled=false}
+function tab(x){up=x;$('tin').setAttribute('aria-pressed',!x);$('tup').setAttribute('aria-pressed',x);$('aup').hidden=$('aup2').hidden=!x;$('aforgot').hidden=x;$('ah').textContent=$('ago').textContent=x?'Create account':'Log in';$('apass').autocomplete=x?'new-password':'current-password';$('amsg').textContent=''}
+const need=h=>{back=h;$('awhy').textContent=h==='book'?'Log in to send your booking request. Your choices are kept.':'';go('account')},onward=()=>{if(u?.ok&&back){const h=back;back='';go(h)}};
+if(ON){$('tin').onclick=()=>tab(false);$('tup').onclick=()=>tab(true);$('acbar').onclick=()=>go('account');$('ashow').onchange=e=>$('apass').type=e.target.checked?'text':'password';
+document.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.go)go(d.go);if(d.out){back='';out();go('account')}});
+$('ago').onclick=()=>{const email=$('amail').value.trim().toLowerCase(),password=$('apass').value,name=$('aname').value.trim(),mobile=mob10($('amob').value),say=t=>$('amsg').textContent=t;
+if(!/^\S+@\S+\.\S+$/.test(email))return say('Enter your email address.');if(!password)return say('Enter your password.');
+if(up){if(!name)return say('Enter your full name.');if(!mobOk(mobile))return say('Enter a 10 digit mobile number.');if(password.length<8||!/[a-z]/i.test(password)||!/\d/.test(password))return say('Use at least 8 characters with a letter and a number.');if(!$('aok').checked)return say('Please agree to the privacy policy to continue.')}
+run($('ago'),$('amsg'),async()=>{const j=await ap(up?'signUp':'signInWithPassword',{email,password,returnSecureToken:true});keep(j);u.email=email;$('apass').value='';$('ashow').checked=false;$('apass').type='password';if(up){await put({name,mobile,email,sms:$('asms').checked});await ap('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:tok})}await load();onward()})};
+$('aforgot').onclick=()=>{const email=$('amail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))return $('amsg').textContent='Enter your email first, then tap Forgot password.';run($('aforgot'),$('amsg'),async()=>{try{await ap('sendOobCode',{requestType:'PASSWORD_RESET',email})}catch(e){if(!/EMAIL_NOT_FOUND/.test(e.message))throw e}return'If this email has an account, we sent a link to set a new password.'})};
+$('vdone').onclick=()=>run($('vdone'),$('vst'),async()=>{await token(true);await load();if(!u.ok)return'Not confirmed yet. Open the link in your email first.';onward()});
+$('vagain').onclick=()=>run($('vagain'),$('vst'),async()=>{await ap('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await token()});return'Sent again.'});
+$('psave').onclick=()=>{const name=$('pname').value.trim(),mobile=mob10($('pmob').value);if(!name||!mobOk(mobile))return $('pst').textContent='Enter your name and a 10 digit mobile number.';run($('psave'),$('pst'),async()=>{await put({name,mobile,email:u.email,sms:$('psms').checked});await load();return'Saved.'})};
+$('dgo').onclick=()=>{if(!$('dpass').value)return $('dst').textContent='Enter your password to confirm.';run($('dgo'),$('dst'),async()=>{keep(await ap('signInWithPassword',{email:u.email,password:$('dpass').value,returnSecureToken:true}));for(let b;(b=await query(true)).length;)for(const x of b)await fs('DELETE','/bookings/'+x.id);await fs('DELETE','/users/'+u.uid);await ap('delete',{idToken:await token()});out();$('amsg').textContent='Your account was deleted.'})}}
+const ST={new:'Waiting for reply',confirmed:'Confirmed',declined:'Not available'},bk2=b=>({s:b.service,d:nd(b.day),t:b.time,h:b.how,p:b.price,n:b.name,m:b.mobile,c:b.code}),bcard=(b,o)=>`<div class="card"><h3>${esc(b.service)}</h3><p>${esc(nd(b.day))}, ${esc(b.time)}. ${esc(b.how)}. ${rup(b.price)}</p><p>${esc(b.name)}${o?', '+esc(b.mobile):''}${b.code?'. Offer '+esc(b.code):''}</p><p><span class="tag ${esc(b.status)}">${ST[b.status]||''}</span></p>`;
+async function mineList(){if(!u?.ok){$('mine').innerHTML='<p>Log in to see your bookings.</p>';return}try{const l=(await query(true)).sort((a,b)=>b.at<a.at?-1:1);$('mine').innerHTML=l.map(b=>bcard(b)+wl(bk2(b))+`<button data-del="${esc(b.id)}">Cancel booking</button></div>`).join('')||'<p>No bookings yet.</p>'}catch(e){$('mine').innerHTML='<p>'+emsg(e)+'</p>'}}
+async function ownList(){$('obst').textContent='Loading...';try{const[l,us,bl]=await Promise.all([query(false),fs('GET','/users?pageSize=300'),fs('GET','/blocked?pageSize=300')]),U=(us.documents||[]).map(dec),B=new Set((bl.documents||[]).map(d=>dec(d).id));
+$('obs').innerHTML=l.map(b=>bcard(b,1)+(b.status==='new'?`<div class="ctl"><button class="go" data-set="confirmed" data-id="${esc(b.id)}">Confirm</button><button data-set="declined" data-id="${esc(b.id)}">Decline</button></div>`:'')+'</div>').join('')||'<p>No bookings yet.</p>';
+$('ocust').hidden=false;$('ous').innerHTML=U.map(x=>`<div class="dy"><span><b>${esc(x.name)}</b><br>${esc(x.mobile)}<br>${esc(x.email)}</span>${x.id===u.uid?'':`<button data-blk="${esc(x.id)}" data-on="${B.has(x.id)?1:''}">${B.has(x.id)?'Unblock':'Block'}</button>`}</div>`).join('')||'<p>No customers yet.</p>';
+const f=$('v-owner').querySelectorAll('.fig b'),n=U.filter(x=>x.sms).length;f[0].textContent=U.length;f[1].textContent=n;f[2].textContent=l.length;f[2].parentNode.lastChild.textContent='bookings';$('v-owner').querySelector('.fig+p').hidden=true;$('seg').innerHTML=`<option value="${n}">Everyone who agreed`;sms();$('obst').textContent=''}catch(e){$('obst').textContent=emsg(e)}}
+async function bookAct(e){const d=e.target.dataset;if(!d.del&&!d.set&&!d.blk)return;e.target.disabled=true;try{if(d.del){await fs('DELETE','/bookings/'+d.del);mineList()}if(d.set){await fs('PATCH',`/bookings/${d.id}?updateMask.fieldPaths=status`,enc({status:d.set}));ownList()}if(d.blk){d.on?await fs('DELETE','/blocked/'+d.blk):await fs('PATCH','/blocked/'+d.blk,enc({by:u.uid}));ownList()}}catch(x){e.target.disabled=false;e.target.textContent=emsg(x)}}
+$('ous').onclick=bookAct;
+async function sendBooking(b,say){if(!u||!u.ok)return need('book');run($('bk'),$('bmsg'),async()=>{const x=dec(await fs('POST','/bookings',enc({uid:u.uid,...b})));st.code='';st.slot='';save();slots();price();offers();mineList();setTimeout(()=>{$('bmsg').innerHTML='<b>Request sent.</b> We will confirm the time soon. You can also tell us on WhatsApp.'+wl(bk2(x))})})}
+function entered(h){if(h==='book')mineList();if(h==='owner')ownList()}
+async function boot(){if(!ON)return;$('bk').textContent='Send booking request';$('okk').closest('label').hidden=true;tab(false);draw();if(!st.rt)return;try{await load();show()}catch(e){if(e.message!=='NET')out()}}
 // classes: n name, w when, a about, was old fee, fee registration fee, link (paste a Zoom or Meet https link to show Join session)
 const CL=[{n:'Parashara Parayana',w:'From 20 December 2026, at Brahma muhurta',a:'Held in the early morning, before sunrise. There is no class fee, only a one-time registration fee.',was:850,fee:650,link:''}];
 const wa2=t=>`<a class="wa" target="_blank" rel="noopener" href="${esc('https://wa.me/'+WA+'?text='+encodeURIComponent(t))}">`;
@@ -343,9 +408,9 @@ $('kadd').onclick=()=>{const n=$('kname').value.trim();if(!n)return $('kmsg').te
 $('klist').onclick=e=>{const i=e.target.dataset.k;if(i!=null){const k=st.k.splice(+i,1)[0];if(st.cl&&k&&st.cl.c===k.c)st.cl=null;save();lobby()}};
 $('lwa').innerHTML=wa2('Namaste, I could not enter the class. Please check my registration for '+CL[0].n+'.')+'Message us on WhatsApp</a>';lobby();
 // navigation
-const V=[['home','Home','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['kundli','Kundli','M4 4h16v16H4zM9 4v16M15 4v16M4 9h16M4 15h16'],['book','Book','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],['classes','Classes','M3 5h18v12H3zM10 8.500l5 2.500-5 2.500zM8 21h8'],['offers','Offers','M3 11V4h7l11 11-7 6zM7.5 8h.01'],['lobby','Lobby',''],['owner','Owner','M5 20V10M12 20V4M19 20v-7']];
+const V=[['home','Home','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['kundli','Kundli','M4 4h16v16H4zM9 4v16M15 4v16M4 9h16M4 15h16'],['book','Book','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],['classes','Classes','M3 5h18v12H3zM10 8.500l5 2.500-5 2.500zM8 21h8'],['offers','Offers','M3 11V4h7l11 11-7 6zM7.5 8h.01'],['lobby','Lobby',''],['account','Account',''],['privacy','Privacy',''],['owner','Owner','M5 20V10M12 20V4M19 20v-7']];
 $('nav').innerHTML=V.slice(0,5).map(v=>`<a href="#${v[0]}"><svg viewBox="0 0 24 24"><path d="${v[2]}"/></svg>${v[1]}</a>`).join('');
-function show(){const h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'home';V.forEach((v,i)=>{$('v-'+v[0]).hidden=v[0]!==h;const a=$('nav').children[i];if(!a)return;v[0]===(h==='lobby'?'classes':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('hero').hidden=h!=='home';scrollTo(0,0)}
+function show(){let h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'home';if(ON&&h==='owner'&&!adm)h='account';if(ON)entered(h);V.forEach((v,i)=>{$('v-'+v[0]).hidden=v[0]!==h;const a=$('nav').children[i];if(!a)return;v[0]===(h==='lobby'?'classes':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('hero').hidden=h!=='home';scrollTo(0,0)}
 function go(h){location.hash=h;show()}
 addEventListener('hashchange',show);
 // update check: the Android build fills in its own number; 0 (the web demo) skips the check
@@ -354,7 +419,7 @@ async function upcheck(ask){if(!APPV)return;const say=t=>{if(ask===true)$('vmsg'
 if(n>APPV&&(ask===true||n!==later)){$('updgo').href=`https://github.com/${GH}/releases/download/test-${n}/astrology-with-abindra.apk`;$('upd').querySelector('b').textContent='New version '+vn(n)+' ready';$('upd').hidden=false;$('updno').onclick=()=>{later=n;$('upd').hidden=true};say('Version '+vn(n)+' is ready. Tap Update now at the top.');if(ask===true)scrollTo(0,0)}else say('You have the latest version.')}catch{say('Could not check. Make sure the internet is on and try again.')}}
 if(APPV){$('ver').hidden=false;$('vno').textContent='App version '+vn(APPV);$('vchk').onclick=()=>upcheck(true)}
 upcheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upcheck()});
-rashi();kundli();slots();price();lists();offers();sms();show();
+rashi();kundli();slots();price();lists();offers();sms();show();boot();
 }
 </script>
 <style>
