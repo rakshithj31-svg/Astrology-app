@@ -105,16 +105,14 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 </section>
 
 <style>
-.cl p{margin:3px 0}.cl .when{color:var(--link);font-weight:600}.cl .fee{font:400 24px "Rozha One",Georgia,serif;margin-top:8px}
+.cl s{font:400 18px Mukta,sans-serif;color:#cfae95;margin-right:6px}.cl p{margin:3px 0}.cl .when{color:var(--link);font-weight:600}.cl .fee{font:400 24px "Rozha One",Georgia,serif;margin-top:8px}
 .off{display:grid;grid-template-columns:104px 1fr;background:var(--red);color:#fff;border-radius:12px;margin:12px 0;overflow:hidden}
 .off>b{background:var(--g);color:#3a0911;display:grid;place-content:center;text-align:center;font:400 29px/1 "Rozha One",Georgia,serif;border-right:3px dashed var(--red)}
 .off div{padding:14px}.off button{border:0;border-radius:8px;background:#fff;color:#9d1230;font-weight:600;padding:8px 16px;margin-top:6px}
 </style>
 <section id="v-classes" hidden>
-<h2>Live classes</h2><p>Join from home on Zoom or Google Meet, or ask about in-person batches.</p>
+<h2>Live classes</h2><p>Register on WhatsApp and we will send you the joining details.</p>
 <div id="cls"></div>
-<h2>Programs</h2><div id="prg"></div>
-<p class="small">Sample classes, programs, dates and fees.</p>
 </section>
 <section id="v-offers" hidden>
 <h2>Offers for you</h2><div id="offs"></div><p class="small">Sample offers.</p>
@@ -234,8 +232,8 @@ $('slots').onclick=e=>{const b=e.target.closest('button');if(b){st.slot=b.textCo
 const cost=()=>{const p=S[+$('svc').value][2],o=O.find(o=>o[0]===st.code);return Math.round(p*(1-(o?o[1]:0)/100))};
 function price(){const o=O.find(o=>o[0]===st.code);$('tot').textContent=rup(cost());$('disc').textContent=o?`${o[0]}: ${o[1]}% off applied`:'Total'}
 $('svc').onchange=price;$('day').onchange=()=>{if(st.slot&&past(st.slot))st.slot='';slots()};
-// Business WhatsApp number with country code, digits only, e.g. 91XXXXXXXXXX. While empty, WhatsApp asks which contact to send to.
-const WA='';
+// Business WhatsApp number with country code, digits only.
+const WA='919164649561';
 const wa=b=>'https://wa.me/'+WA+'?text='+encodeURIComponent(`Namaste, I want to book a ${b.s} on ${b.d} at ${b.t} (${b.h}). Price shown: ${rup(+b.p||0)}. Name: ${b.n}.${b.m?' Mobile: '+b.m+'.':''}${b.c?' Offer code: '+b.c+'.':''}${b.o?' Yes, send me offers by SMS.':''} Please confirm.`);
 const wl=b=>`<a class="wa" target="_blank" rel="noopener" href="${esc(wa(b))}">Send on WhatsApp</a>`;
 function lists(){const h=st.b.map((b,i)=>`<div class="card"><h3>${esc(b.s)}</h3><p>${esc(b.d)}, ${esc(b.t)}. ${esc(b.h)}. ${rup(+b.p||0)}</p><p>${esc(b.n)}</p>${wl(b)}<button data-x="${i}">Remove from my list</button></div>`).join('')||'<p>No bookings yet.</p>';$('mine').innerHTML=h;$('obs').innerHTML=h;$('bn').textContent=st.b.length}
@@ -252,14 +250,11 @@ function sms(){const v=$('msg').value.replaceAll('{name}','Lakshmi'),u=/[^\x00-\
 $('msg').oninput=$('seg').onchange=sms;
 $('snd').onclick=()=>$('smsg').textContent=$('msg').value.trim()?`Ready for ${$('seg').value} customers who agreed. Nothing was sent: real sending needs an SMS provider and DLT registration.`:'Write a message first.';
 {const s=[['Pamphlets, Jayanagar',148],['Metro station poster',112],['Temple street stall',86],['Friends and family',74]];$('src').innerHTML=s.map(a=>`<div class="row"><p><span>${a[0]}</span><b>${a[1]}</b></p><div class="bar"><i style="width:${a[1]/1.48}%"></i></div></div>`).join('')}
-// classes and programs: [name, weekday 0-6, hour, minute, about, fee, link]. Paste a Zoom or Meet https link as the last item to show Join session.
-const CL=[['Panchanga for beginners',6,18,0,'4 Saturdays, 1 hour each. Read tithi, nakshatra and muhurta by yourself.',999,''],['Learn to read a kundli',0,10,0,'8 Sundays, 90 minutes each. Rashis, houses, grahas and simple chart reading.',2999,''],['Ask the astrologer, live',3,19,30,'Every Wednesday, 45 minutes. Bring one question.',0,'']],
-PR=[['Vastu weekend workshop','2 days, home and shop plans',1999],['Career guidance for students','One-to-one session after PUC or degree',499],['Monthly family plan','One family consultation each month',1499]];
+// classes: n name, w when, a about, was old fee, fee registration fee, link (paste a Zoom or Meet https link to show Join session)
+const CL=[{n:'Parashara Parayana',w:'From 20 December 2026, at Brahma muhurta',a:'Held in the early morning, before sunrise. There is no class fee, only a one-time registration fee.',was:850,fee:650,link:''}];
 const wa2=t=>`<a class="wa" target="_blank" rel="noopener" href="${esc('https://wa.me/'+WA+'?text='+encodeURIComponent(t))}">`;
-const next=c=>{const d=new Date;d.setHours(c[2],c[3],0,0);d.setDate(d.getDate()+(c[1]-d.getDay()+7)%7);if(d<new Date)d.setDate(d.getDate()+7);return d},wh=d=>d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),fee=n=>n?rup(n):'Free';
-$('cls').innerHTML=CL.map(c=>`<div class="card cl"><h3>${c[0]}</h3><p class="when">Next: ${wh(next(c))}</p><p>${c[4]}</p><p class="fee">${fee(c[5])}</p>${/^https:\/\//.test(c[6])?`<a class="wa" target="_blank" rel="noopener" href="${esc(c[6])}">Join session</a>`:''}${wa2(`Namaste, I want to join the live class "${c[0]}" starting ${wh(next(c))}. Fee shown: ${fee(c[5])}. Please send me the details.`)}Join class on WhatsApp</a><p class="small">You get the session link after we confirm your seat.</p></div>`).join('');
-$('prg').innerHTML=PR.map(p=>`<div class="card cl"><h3>${p[0]}</h3><p>${p[1]}</p><p class="fee">${fee(p[2])}</p>${wa2(`Namaste, please send me details of "${p[0]}".`)}Ask on WhatsApp</a></div>`).join('');
-{const c=[...CL].sort((a,b)=>next(a)-next(b))[0];$('live').innerHTML=`<span class="small">Next live class</span><b>${c[0]}</b><span>${wh(next(c))}</span><i>See classes</i>`;$('live').onclick=()=>go('classes')}
+$('cls').innerHTML=CL.map(c=>`<div class="card cl"><h3>${c.n}</h3><p class="when">${c.w}</p><p>${c.a}</p><p>Registration fee</p><p class="fee"><s aria-label="Earlier ${rup(c.was)}">${rup(c.was)}</s> ${rup(c.fee)}</p>${/^https:\/\//.test(c.link)?`<a class="wa" target="_blank" rel="noopener" href="${esc(c.link)}">Join session</a>`:''}${wa2(`Namaste, I want to register for ${c.n} (${c.w}). Registration fee shown: ${rup(c.fee)}. Please send me the timing and joining details.`)}Register on WhatsApp</a><p class="small">We reply with the exact time, payment and joining details.</p></div>`).join('');
+$('live').innerHTML=`<span class="small">Registration open</span><b>${CL[0].n}</b><span>${CL[0].w}</span><i>Register</i>`;$('live').onclick=()=>go('classes');
 {const f=[],seen={};for(let i=0;i<32&&f.length<4;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),e=sky(Date.parse(iso(d)+'T06:30:00+05:30'),12.97,77.59).el,t=Math.floor(e/12),n={10:'Shukla Ekadashi',14:'Purnima',25:'Krishna Ekadashi',29:'Amavasya'}[t];if(n&&!seen[n]){seen[n]=1;f.push([n,d])}}
 $('days').innerHTML=f.map(x=>`<div class="dy"><b>${x[0]}</b><span>${x[1].toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</span></div>`).join('')}
 // navigation
