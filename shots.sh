@@ -15,6 +15,7 @@ tab 50; snap 4book
 tab 70; snap 5classes
 tab 90; snap 6offers
 adb shell input keyevent 4; sleep 2; snap 7back
+tab 50; adb shell input tap $((W*17/100)) $((H*37/100)); sleep 1; adb shell input tap $((W*22/100)) $((H*52/100)); sleep 1; adb shell input text Lakshmi; sleep 2; snap 8keyboard
 adb logcat -d | grep -E "FATAL|AndroidRuntime|chromium.*(CONSOLE|Refused)|Capacitor/Console" | head -40 >> shots/log.txt
 adb shell pidof com.astrologywithabindra.app >> shots/log.txt
 true
