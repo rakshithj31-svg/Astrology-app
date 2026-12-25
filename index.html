@@ -349,10 +349,10 @@ function show(){const h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.s
 function go(h){location.hash=h;show()}
 addEventListener('hashchange',show);
 // update check: the Android build fills in its own number; 0 (the web demo) skips the check
-const APPV=0,GH='rakshithj31-svg/Astrology-app';let later=0;
+const APPV=0,GH='rakshithj31-svg/Astrology-app';let later=0;const vn=n=>'1.'+String(Math.max(0,n-12)).padStart(2,'0');
 async function upcheck(ask){if(!APPV)return;const say=t=>{if(ask===true)$('vmsg').textContent=t};say('Checking...');try{const q=await fetch('https://api.github.com/repos/'+GH+'/releases/latest',{cache:'no-store'});if(!q.ok)throw 0;const m=/^test-(\d{1,6})$/.exec((await q.json()).tag_name),n=m?+m[1]:0;if(!n)throw 0;
-if(n>APPV&&(ask===true||n!==later)){$('updgo').href=`https://github.com/${GH}/releases/download/test-${n}/astrology-with-abindra.apk`;$('upd').hidden=false;$('updno').onclick=()=>{later=n;$('upd').hidden=true};say('Version '+n+' is ready. Tap Update now at the top.');if(ask===true)scrollTo(0,0)}else say('You have the latest version.')}catch{say('Could not check. Make sure the internet is on and try again.')}}
-if(APPV){$('ver').hidden=false;$('vno').textContent='App version '+APPV;$('vchk').onclick=()=>upcheck(true)}
+if(n>APPV&&(ask===true||n!==later)){$('updgo').href=`https://github.com/${GH}/releases/download/test-${n}/astrology-with-abindra.apk`;$('upd').querySelector('b').textContent='New version '+vn(n)+' ready';$('upd').hidden=false;$('updno').onclick=()=>{later=n;$('upd').hidden=true};say('Version '+vn(n)+' is ready. Tap Update now at the top.');if(ask===true)scrollTo(0,0)}else say('You have the latest version.')}catch{say('Could not check. Make sure the internet is on and try again.')}}
+if(APPV){$('ver').hidden=false;$('vno').textContent='App version '+vn(APPV);$('vchk').onclick=()=>upcheck(true)}
 upcheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upcheck()});
 rashi();kundli();slots();price();lists();offers();sms();show();
 }
