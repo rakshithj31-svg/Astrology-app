@@ -63,6 +63,7 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 <div class="card" aria-live="polite"><h3 id="rname"></h3><p id="rtext"></p><p class="small">Sample reading. Your astrologer writes the real one each day.</p></div>
 <h2>Services</h2><div id="svcs"></div><p class="small">Sample services and prices.</p>
 <h2>Coming days</h2><div id="days"></div><p class="small">Worked out from the tithi at 6:30 am in Bengaluru. Vrata days can differ by tradition, so confirm with your astrologer.</p>
+<div class="card" id="ver" hidden><h3 id="vno"></h3><p id="vmsg" role="status"></p><button id="vchk">Check for updates</button></div>
 <p><a class="own" href="#owner">Owner desk (demo)</a></p>
 </section>
 
@@ -317,7 +318,9 @@ function go(h){location.hash=h;show()}
 addEventListener('hashchange',show);
 // update check: the Android build fills in its own number; 0 (the web demo) skips the check
 const APPV=0,GH='rakshithj31-svg/Astrology-app';let later=0;
-async function upcheck(){if(!APPV)return;try{const q=await fetch('https://api.github.com/repos/'+GH+'/releases/latest',{cache:'no-store'});if(!q.ok)return;const m=/^test-(\d{1,6})$/.exec((await q.json()).tag_name),n=m?+m[1]:0;if(n>APPV&&n!==later){$('updgo').href=`https://github.com/${GH}/releases/download/test-${n}/astrology-with-abindra.apk`;$('upd').hidden=false;$('updno').onclick=()=>{later=n;$('upd').hidden=true}}}catch{}}
+async function upcheck(ask){if(!APPV)return;const say=t=>{if(ask===true)$('vmsg').textContent=t};say('Checking...');try{const q=await fetch('https://api.github.com/repos/'+GH+'/releases/latest',{cache:'no-store'});if(!q.ok)throw 0;const m=/^test-(\d{1,6})$/.exec((await q.json()).tag_name),n=m?+m[1]:0;if(!n)throw 0;
+if(n>APPV&&(ask===true||n!==later)){$('updgo').href=`https://github.com/${GH}/releases/download/test-${n}/astrology-with-abindra.apk`;$('upd').hidden=false;$('updno').onclick=()=>{later=n;$('upd').hidden=true};say('Version '+n+' is ready. Tap Update now at the top.');if(ask===true)scrollTo(0,0)}else say('You have the latest version.')}catch{say('Could not check. Make sure the internet is on and try again.')}}
+if(APPV){$('ver').hidden=false;$('vno').textContent='App version '+APPV;$('vchk').onclick=()=>upcheck(true)}
 upcheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upcheck()});
 rashi();kundli();slots();price();lists();offers();sms();show();
 }
