@@ -37,7 +37,7 @@ jobs:
           open('www/index.html','w').write(s.replace(a,f"FB={{key:'{k}',project:'{p}',"))
           PY
           npm init -y
-          npm i @capacitor/core@8 @capacitor/android@8 @capacitor/app@8 @capacitor/cli@8 @capacitor/assets@3
+          npm i @capacitor/core@8.7.2 @capacitor/android@8.7.2 @capacitor/app@8.1.3 @capacitor/cli@8.7.2 @capacitor/assets@3.0.5
           npx cap init "Astrology with Abindra" com.astrologywithabindra.app --web-dir www
           echo '{"appId":"com.astrologywithabindra.app","appName":"Astrology with Abindra","webDir":"www","backgroundColor":"#06203a","plugins":{"SystemBars":{"style":"DARK"}}}' > capacitor.config.json
           npx cap add android
