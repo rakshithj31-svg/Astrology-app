@@ -57,7 +57,7 @@ with P() as p:
     ua,ta=raw('admin@example.com');h('PATCH',F+'/admins/'+ua,{'fields':{'x':S('1')}},'owner')
     a=ph();go(a,'account');a.fill('#amail','admin@example.com');a.fill('#apass','wrong1234');a.click('#ago');a.wait_for_timeout(500);ck('wrong password message','wrong' in a.inner_text('#amsg'))
     a.fill('#apass','Lotus12345');a.click('#ago');a.wait_for_timeout(1200);ck('admin sees owner button',a.is_visible('#pown'));a.fill('#pname','Abindra');a.fill('#pmob','9000000002');a.click('#psave');a.wait_for_timeout(900);ck('profile saved','Saved' in a.inner_text('#pst'),a.inner_text('#pst'));shot(a,'6account')
-    a.click('#pown');a.wait_for_timeout(1500);t=a.inner_text('#v-owner');ck('admin sees booking from another phone','Lakshmi' in t and '9000000001' in t);a.evaluate("document.getElementById('obst').scrollIntoView()");shot(a,'7owner')
+    a.click('#pown');a.wait_for_timeout(1500);t=a.inner_text('#v-owner');ck('owner warned about changed price','Price does not match' in t);ck('admin sees booking from another phone','Lakshmi' in t and '9000000001' in t);a.evaluate("document.getElementById('obst').scrollIntoView()");shot(a,'7owner')
     a.locator('#obs .card',has_text='Lakshmi').locator('[data-set=confirmed]').click();a.wait_for_timeout(1200)
     go(g,'home');go(g,'book');g.wait_for_timeout(700);ck('customer sees Confirmed','Confirmed' in g.inner_text('#mine'))
     a.locator('#ous .dy',has_text='Lakshmi').locator('[data-pm]').click();a.wait_for_timeout(1200);ck('owner gives premium','Premium until' in a.inner_text('#ous'))
