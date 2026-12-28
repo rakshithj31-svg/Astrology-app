@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Astrology with Abindra app</title>
-<meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a South Indian birth chart with all nine grahas, navamsa and dasha periods, request a consultation or a live class on WhatsApp, try a class lobby, check marriage matching, see free and premium features, choose Kannada, Telugu, Hindi or English, and read about the astrologer, and open a set of astrology tools such as panchanga for any date, choghadiya, hora, doshas, numerology and tarot, and claim offers. An owner view drafts SMS campaigns. Peacock blue and emerald green look with a temple tower and zodiac wheel.">
+<meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a South Indian birth chart with all nine grahas, navamsa and dasha periods, request a consultation or a live class on WhatsApp, try a class lobby, check marriage matching, see free and premium features, choose Kannada, Telugu, Tamil, Hindi or English, and read about the astrologer, and open a set of astrology tools such as panchanga for any date, choghadiya, hora, doshas, numerology and tarot, and claim offers. An owner view drafts SMS campaigns. Peacock blue and emerald green look with a temple tower and zodiac wheel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--au:#e5c26b;--aul:#8a7a4a;--bg:#06203a;--card:#0b2f50;--ink:#eaf7f6;--red:#0a4f7d;--gold:#3fcf9b;--line:#2a6f86;--link:#8ff0c8;--g:linear-gradient(135deg,#c4f7df,#46cf9c 55%,#1f9e78)}
@@ -30,8 +30,8 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 </style>
 <style>#lng{position:fixed;inset:0;z-index:9;background:linear-gradient(180deg,#06203a,#0d4a6b);display:grid;place-content:center;gap:12px;padding:24px;overflow:auto}#lng h2{margin:0 0 4px;text-align:center;font-size:30px}#lng p{text-align:center;margin:0 0 14px}#lng button{width:min(320px,82vw);min-height:58px;border:1px solid var(--au);border-radius:14px;background:#0b2f50;font-size:21px;line-height:1.4}#lng button small{display:block;font-size:14px;color:#a9ccd6}#lng [aria-pressed=true]{background:var(--g);color:#03263a}#lng [aria-pressed=true] small{color:#03263a}
 .lgb{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--au);border-radius:24px;background:#06203acc;color:#fff;padding:4px 16px;font-size:15px}.lgb svg{width:20px;height:20px;fill:none;stroke:var(--au);stroke-width:1.7}.top .lgb{position:absolute;left:max(16px,calc(50% - 344px));bottom:28px;width:auto}
-html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,sans-serif;font-weight:700;line-height:1.35}html:not([lang=en]) h1{font-size:clamp(20px,6.2vw,38px)}html:not([lang=en]) h2{font-size:24px}html:not([lang=en]) .tg button,html:not([lang=en]) .ras button{overflow-wrap:anywhere}html:not([lang=en]) nav a{font-size:13px}</style>
-<div id="lng" role="dialog" aria-modal="true" aria-label="Choose your language" data-nt hidden><h2>Choose your language</h2><p>ಭಾಷೆ ಆರಿಸಿ &nbsp; భాష ఎంచుకోండి &nbsp; भाषा चुनें</p><button data-l="kn" lang="kn">ಕನ್ನಡ<small>Kannada</small></button><button data-l="te" lang="te">తెలుగు<small>Telugu</small></button><button data-l="hi" lang="hi">हिंदी<small>Hindi</small></button><button data-l="en" lang="en">English<small>English</small></button></div>
+html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,sans-serif;font-weight:700;line-height:1.35}html:not([lang=en]) h1{font-size:clamp(20px,6.2vw,38px)}html:not([lang=en]) h2{font-size:24px}html:not([lang=en]) .tg button,html:not([lang=en]) .ras button{overflow-wrap:anywhere}html:not([lang=en]) nav a{font-size:13px}html:not([lang=en]) .off>b{font:700 18px/1.4 Mukta,sans-serif}html:not([lang=en]) .top p{font-size:14px;line-height:1.35;margin:2px 0}html:not([lang=en]) .top>div{top:40px}@media(max-width:389px){.top>div{top:34px}.top p{font-size:14px;line-height:1.3;margin:2px 0}.top h1{font-size:25px}html:not([lang=en]) .top h1{font-size:20px}.top .lgb{bottom:26px;min-height:40px}}</style>
+<div id="lng" role="dialog" aria-modal="true" aria-label="Choose your language" data-nt hidden><h2>Choose your language</h2><p>ಭಾಷೆ ಆರಿಸಿ &nbsp; భాష ఎంచుకోండి &nbsp; மொழியைத் தேர்வு செய்க &nbsp; भाषा चुनें</p><button data-l="kn" lang="kn">ಕನ್ನಡ<small>Kannada</small></button><button data-l="te" lang="te">తెలుగు<small>Telugu</small></button><button data-l="ta" lang="ta">தமிழ்<small>Tamil</small></button><button data-l="hi" lang="hi">हिंदी<small>Hindi</small></button><button data-l="en" lang="en">English<small>English</small></button></div>
 <div id="upd" role="status" hidden><b>New version ready</b><span>Update to get the latest features and fixes.</span><div><a id="updgo" target="_blank" rel="noopener">Update now</a><button id="updno">Later</button></div></div>
 <header class="top" id="hero">
 <svg viewBox="0 0 400 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
@@ -231,7 +231,7 @@ nav [aria-current]{color:#9af2cd;font-weight:600;box-shadow:inset 0 3px var(--au
 <script src="lang.js"></script>
 <script>
 {
-const LANGS={en:['en-IN','English'],kn:['kn-IN','ಕನ್ನಡ'],te:['te-IN','తెలుగు'],hi:['hi-IN','हिंदी']};
+const LANGS={en:['en-IN','English'],kn:['kn-IN','ಕನ್ನಡ'],te:['te-IN','తెలుగు'],hi:['hi-IN','हिंदी'],ta:['ta-IN','தமிழ்']};
 let lang='en';try{const l=JSON.parse(localStorage.getItem('nj1')||'{}').lang;if(LANGS[l]&&window.LX)lang=l}catch{}
 const LOC=LANGS[lang][0];document.documentElement.lang=lang;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -554,7 +554,7 @@ setInterval(()=>{if(iso(new Date)!==iso(now))fresh()},6e4);
 {let n=0,t=0;$('foot').onclick=()=>{if(ON)return;const x=Date.now();n=x-t<1500?n+1:1;t=x;if(n===5){n=0;st.own=!st.own;save();$('ownl').hidden=!st.own;$('foot').textContent=st.own?'Owner mode is on':'Owner mode is off';premium()}};$('ownl').hidden=ON||!st.own}
 rashi();kundli();slots();price();lists();offers();sms();premium();show();
 // language: replaces the English text on the page with the chosen language, now and whenever the page changes
-{const col={kn:1,te:2,hi:3}[lang];
+{const col={kn:1,te:2,hi:3,ta:4}[lang];
 if(col){const D=new Map(LX.rows.map(x=>[x[0],x[col]])),PT=LX.pats.map(x=>[new RegExp(x[0].replace(/^!/,'')),x[col],x[0][0]==='!']),done=new WeakMap;
 const t=s=>{if(!/[A-Za-z₹]/.test(s))return s;if(D.has(s))return D.get(s);for(const[p,o,q]of PT){const m=p.exec(s);if(m&&(!q||D.has(m[1])))return o.replace(/\$(\d)/g,(_,i)=>m[i]===undefined?'':t(m[i])).replace(/ +/g,' ').trim()}return s};window.TR=t;
 const node=n=>{if(done.get(n)===n.data)return;const p=n.parentElement;if(!p||p.closest('script,style,textarea,[data-nt]'))return;const c=n.data.replace(/\s+/g,' ').trim();if(!c)return;const v=t(c);if(v!==c){n.data=(/^\s/.test(n.data)?' ':'')+v+(/\s$/.test(n.data)?' ':'');}done.set(n,n.data)},
