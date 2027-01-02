@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Astrology with Abindra app</title>
+<title>Astrology with Abhindra app</title>
 <meta name="claude:search" content="A tappable mobile app prototype for a Bengaluru astrology practice. Customers see today's panchanga, pick a rashi, make a South Indian birth chart with all nine grahas, navamsa and dasha periods, request a consultation or a live class on WhatsApp, try a class lobby, check marriage matching, see free and premium features, choose Kannada, Telugu, Tamil, Hindi or English, and read about the astrologer, and open a set of astrology tools such as panchanga for any date, choghadiya, hora, doshas, numerology and tarot, and claim offers. An owner view drafts SMS campaigns. Peacock blue and emerald green look with a temple tower and zodiac wheel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--au:#e5c26b;--aul:#8a7a4a;--bg:#06203a;--card:#0b2f50;--ink:#eaf7f6;--red:#0a4f7d;--gold:#3fcf9b;--line:#2a6f86;--link:#8ff0c8;--g:linear-gradient(135deg,#c4f7df,#46cf9c 55%,#1f9e78)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3{font-family:"Rozha One",Georgia,serif;line-height:1.15;margin:0;font-weight:400}h1{font-size:clamp(26px,8vw,46px);line-height:1.08;color:#c4f7df}h2{font-size:28px;margin:34px 0 14px;color:#c4f7df}h3{font-size:21px}p{margin:6px 0}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;line-height:1.15;margin:0;font-weight:400}h1{font-size:clamp(22px,7.1vw,44px);line-height:1.08;color:#c4f7df}h2{font-size:28px;margin:34px 0 14px;color:#c4f7df}h3{font-size:21px}p{margin:6px 0}
 main{max-width:720px;margin:auto;padding:0 16px}[hidden]{display:none!important}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}button{cursor:pointer;min-height:44px}
 input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
@@ -30,7 +30,7 @@ label{display:block;font-weight:600;margin:12px 0}label input,label select,label
 </style>
 <style>#lng,.ovl{position:fixed;inset:0;z-index:9;background:linear-gradient(180deg,#06203a,#0d4a6b);display:grid;place-content:center;gap:12px;padding:24px;overflow:auto}#lng h2{margin:0 0 4px;text-align:center;font-size:30px}#lng p{text-align:center;margin:0 0 14px}#lng button{width:min(320px,82vw);min-height:58px;border:1px solid var(--au);border-radius:14px;background:#0b2f50;font-size:21px;line-height:1.4}#lng button small{display:block;font-size:14px;color:#a9ccd6}#lng [aria-pressed=true]{background:var(--g);color:#03263a}#lng [aria-pressed=true] small{color:#03263a}
 #cty{grid-template-rows:auto auto auto minmax(0,1fr) auto;place-content:stretch center;width:100%;grid-template-columns:min(460px,100%)}#cty[hidden]{display:none}#cty h2{text-align:center;margin:0;font-size:28px}#cty>p{text-align:center;margin:0}#cyl{overflow-y:auto}#cyd{border:1px solid var(--au);border-radius:12px;background:none}.lgb{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--au);border-radius:24px;background:#06203acc;color:#fff;padding:4px 16px;font-size:15px}.lgb svg{width:20px;height:20px;fill:none;stroke:var(--au);stroke-width:1.7}.top .lgb{position:absolute;left:max(16px,calc(50% - 344px));bottom:28px;width:auto}
-html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,sans-serif;font-weight:700;line-height:1.35}html:not([lang=en]) h1{font-size:clamp(20px,6.2vw,38px)}html:not([lang=en]) h2{font-size:24px}html:not([lang=en]) .tg button,html:not([lang=en]) .ras button{overflow-wrap:anywhere}html:not([lang=en]) nav a{font-size:13px}html:not([lang=en]) .off>b{font:700 18px/1.4 Mukta,sans-serif}html:not([lang=en]) .top p{font-size:14px;line-height:1.35;margin:2px 0}html:not([lang=en]) .top>div{top:40px}@media(max-width:389px){.top>div{top:34px}.top p{font-size:14px;line-height:1.3;margin:2px 0}.top h1{font-size:25px}html:not([lang=en]) .top h1{font-size:20px}.top .lgb{bottom:26px;min-height:40px}}</style>
+html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,sans-serif;font-weight:700;line-height:1.35}html:not([lang=en]) h1{font-size:clamp(20px,6.2vw,38px)}html:not([lang=en]) h2{font-size:24px}html:not([lang=en]) .tg button,html:not([lang=en]) .ras button{overflow-wrap:anywhere}html:not([lang=en]) nav a{font-size:13px}html:not([lang=en]) .off>b{font:700 18px/1.4 Mukta,sans-serif}html:not([lang=en]) .top p{font-size:14px;line-height:1.35;margin:2px 0}html:not([lang=en]) .top>div{top:40px}@media(max-width:389px){.top>div{top:34px}.top p{font-size:14px;line-height:1.3;margin:2px 0}.top h1{font-size:min(6.9vw,24px)}html:not([lang=en]) .top h1{font-size:20px}.top .lgb{bottom:26px;min-height:40px}}</style>
 <div id="lng" role="dialog" aria-modal="true" aria-label="Choose your language" data-nt hidden><h2>Choose your language</h2><p>ಭಾಷೆ ಆರಿಸಿ &nbsp; భాష ఎంచుకోండి &nbsp; மொழியைத் தேர்வு செய்க &nbsp; भाषा चुनें</p><button data-l="kn" lang="kn">ಕನ್ನಡ<small>Kannada</small></button><button data-l="te" lang="te">తెలుగు<small>Telugu</small></button><button data-l="ta" lang="ta">தமிழ்<small>Tamil</small></button><button data-l="hi" lang="hi">हिंदी<small>Hindi</small></button><button data-l="en" lang="en">English<small>English</small></button></div>
 <style>#ny{place-content:safe center;grid-auto-rows:max-content;overflow-y:auto;justify-items:center;text-align:center;gap:10px}#ny[hidden]{display:none}#ny svg:first-child{width:min(320px,80vw);height:auto}#ny h2{margin:0;font-size:32px;color:#c4f7df}#ny p{max-width:330px;margin:0 0 8px}#ny>a,#ny>button{width:min(330px,82vw);margin:0}#ny .alt{min-height:46px}@media (max-height:700px){#ny svg:first-child{width:25vh}#ny h2{font-size:25px;line-height:1.25}#ny{gap:8px}}.bs{animation:bs 2.6s ease-out infinite}@keyframes bs{0%{transform:scale(.3);opacity:0}35%{opacity:1}100%{transform:scale(1.1);opacity:0}}.fl{transform-origin:160px 174px;animation:fl 1.6s ease-in-out infinite}@keyframes fl{50%{transform:scale(.95,1.07)}}@media (prefers-reduced-motion:reduce){.bs{opacity:1}}
 .nyb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:16px 0 0;padding:14px 16px;border:1px solid var(--au);border-radius:16px;background:linear-gradient(120deg,#0a4f7d,#0b6b5c);color:#fff}.nyb svg{width:42px;height:42px;flex:none}.nyb b{display:block;font:400 20px/1.25 "Rozha One",Georgia,serif}.nyb[hidden]{display:none}html:not([lang=en]) .nyb b{font-family:Mukta,sans-serif;font-weight:700}</style>
@@ -47,7 +47,7 @@ html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,s
 <path fill="#06203a" d="M0 240h400v20H0z"/>
 <g id="toran"></g>
 </svg>
-<div><h1>Astrology<br>with Abindra</h1><p id="greet">Your astrologer in Bengaluru</p></div>
+<div><h1>Astrology<br>with Abhindra</h1><p id="greet">Your astrologer in Bengaluru</p></div>
 <button class="lgb" data-lang data-nt aria-label="Change language"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM3 12h18M12 3q8 9 0 18q-8-9 0-18z"/></svg><span class="lgn"></span></button>
 </header>
 
@@ -84,7 +84,7 @@ html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,s
 <div class="card" id="ver" hidden><h3 id="vno"></h3><p id="vmsg" role="status"></p><button id="vchk">Check for updates</button></div>
 <p><a class="own" id="ownl" href="#owner" hidden>Owner desk</a></p>
 <p><button class="lgb" data-lang data-nt aria-label="Change language"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM3 12h18M12 3q8 9 0 18q-8-9 0-18z"/></svg><span>Language:</span> <span class="lgn"></span></button></p>
-<p><a class="own" href="#privacy">Privacy policy</a></p><p class="small" id="foot">Astrology with Abindra, Bengaluru</p>
+<p><a class="own" href="#privacy">Privacy policy</a></p><p class="small" id="foot">Astrology with Abhindra, Bengaluru</p>
 </section>
 
 <style>
@@ -199,7 +199,7 @@ html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,s
 <button class="alt" data-go="book">My bookings</button><button class="alt" id="pown" data-go="owner" hidden>Open Owner desk</button><button class="alt" data-out="1">Log out</button>
 <div class="card" style="margin-top:28px"><h3>Delete my account</h3><p>This removes your account, details and bookings for good.</p><label>Password<input id="dpass" type="password" autocomplete="current-password" maxlength="100"></label><button class="alt" id="dgo">Delete my account</button><p id="dst" role="status"></p></div></div>
 </section>
-<section id="v-privacy" hidden><h2>Privacy policy</h2><p>Astrology with Abindra keeps only what is needed to serve you.</p>
+<section id="v-privacy" hidden><h2>Privacy policy</h2><p>Astrology with Abhindra keeps only what is needed to serve you.</p>
 <h3>What we keep</h3><p>Your name, mobile number, email, SMS choice, booking requests and Premium end date. If you create an account, Google Firebase stores your password in a protected form that we cannot read.</p>
 <h3>Why</h3><p>To let you log in, to confirm and manage your bookings, and to contact you about them. We send offers only if you agree.</p>
 <h3>Who can see it</h3><p>You and the owner of this app. Google Firebase stores account data for us. Messages you send us on WhatsApp are kept in WhatsApp. We do not sell your details.</p>
@@ -224,7 +224,7 @@ html:not([lang=en]) :is(h1,h2,h3,.big,.pan b,.abc b,.live b){font-family:Mukta,s
 <p class="small">Sample customer figures.</p>
 <h2>SMS campaign</h2>
 <label>Send to<select id="seg"><option value="268">Everyone who agreed<option value="23">Birthday this month<option value="91">No visit in 6 months</select></label>
-<label>Message<textarea id="msg" rows="4">Namaste {name}, get 20% off your kundli reading at Astrology with Abindra this week. Use code NAMASTE20 in the app.</textarea></label>
+<label>Message<textarea id="msg" rows="4">Namaste {name}, get 20% off your kundli reading at Astrology with Abhindra this week. Use code NAMASTE20 in the app.</textarea></label>
 <p id="cnt" class="small"></p><p><b>Customer sees</b></p><div class="sms" id="prev"></div><p></p>
 <button class="go" id="snd">Check campaign</button><p id="smsg" role="status"></p>
 <h2>Where customers came from</h2><div id="src"></div>
@@ -356,7 +356,7 @@ function rashi(){$('ras').innerHTML=RO.map(i=>`<button data-i="${i}" aria-presse
 $('rname').textContent=R[st.r]+' ('+E[st.r]+')';$('rgood').textContent=p.all;$('rtext').textContent=RD[p.h];
 $('rar').innerHTML=p.a.map(x=>`<div class="ar"><div><b>${x.n}</b><span>${L[x.l-1]}</span></div><div class="mt l${x.l}"><i style="width:${Math.round(18+x.g*78)}%"></i></div><p>${x.t}</p></div>`).join('');
 $('rlk').innerHTML=dy('<b>Best time</b>',p.best)+dy('<b>Lucky colour</b>',GR[k][1])+dy('<b>Lucky number</b>',LN[k]);
-$('rsh').innerHTML=`<a class="wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+encodeURIComponent('*'+T(R[st.r])+'* '+p.d.toLocaleDateString(LOC,{day:'numeric',month:'long'})+'\n'+T(p.all)+'\n'+p.a.map(x=>T(x.n)+': '+T(x.t)).join('\n')+'\n'+T('Best time')+': '+T(p.best)+'\n\n'+T('Astrology with Abindra, Bengaluru')))}">Share on WhatsApp</a>`}
+$('rsh').innerHTML=`<a class="wa" target="_blank" rel="noopener" href="${esc('https://wa.me/?text='+encodeURIComponent('*'+T(R[st.r])+'* '+p.d.toLocaleDateString(LOC,{day:'numeric',month:'long'})+'\n'+T(p.all)+'\n'+p.a.map(x=>T(x.n)+': '+T(x.t)).join('\n')+'\n'+T('Best time')+': '+T(p.best)+'\n\n'+T('Astrology with Abhindra, Bengaluru')))}">Share on WhatsApp</a>`}
 $('rsw').onclick=e=>{const b=e.target.closest('button');if(b){rday=b===$('rsw').children[1]?1:0;[...$('rsw').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===rday));rashi()}};
 $('rgs').onclick=e=>{if(e.target.dataset.yr){tool='year';draws();go('tool')}};
 $('ras').onclick=e=>{const b=e.target.closest('button');if(b){st.r=+b.dataset.i;save();rashi();$('ras').querySelector(`[data-i="${st.r}"]`).focus({preventScroll:true})}};
@@ -619,7 +619,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-lang]'))pick(tr
 $('lng').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;st.lang=b.dataset.l;save();if(st.lang===lang){pick(false);if(!st.loc)cpick(true)}else location.reload()};
 const NY=now>=new Date(2026,11,31)&&now<new Date(2027,0,8),T=window.TR||(x=>x),nshow=o=>{$('ny').hidden=!o;document.body.style.overflow=o?'hidden':'';if(!o&&st.ny!==2027){st.ny=2027;save()}},year=()=>{nshow(false);tool='year';draws();go('tool')};
 $('nyb').hidden=!NY;$('nyb').onclick=()=>nshow(true);$('nygo').onclick=year;$('nyx').onclick=()=>nshow(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ny').hidden)nshow(false)});
-$('nywa').href='https://wa.me/?text='+encodeURIComponent('*'+T('Happy New Year 2027')+'*\n'+T('Wishing you and your family health, peace and success.')+'\n\n'+T('Astrology with Abindra, Bengaluru'));
+$('nywa').href='https://wa.me/?text='+encodeURIComponent('*'+T('Happy New Year 2027')+'*\n'+T('Wishing you and your family health, peace and success.')+'\n\n'+T('Astrology with Abhindra, Bengaluru'));
 greet=()=>{if(NY&&st.ny!==2027)nshow(true)};
 if(window.LX){if(!LANGS[st.lang])pick(true);else if(!st.loc)cpick(true);else greet()}}
 boot();
